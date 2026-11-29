@@ -393,7 +393,7 @@ fb.forEach(function(b){b.addEventListener('click',function(){setF(b.getAttribute
 if(fb.length&&location.hash){var k=location.hash.slice(1);if(d.querySelector('[data-f="'+k+'"]'))setF(k)}
 var live=/(^|\.)yoodle\.com$|\.netlify\.app$/.test(location.hostname);
 var SCN='__SCANNER__';
-d.querySelectorAll('form[data-netlify]').forEach(function(f){f.addEventListener('submit',function(ev){
+d.querySelectorAll('form.f').forEach(function(f){f.addEventListener('submit',function(ev){
  if(SCN&&f.getAttribute('name')==='scan-request'&&f.checkValidity()&&window.fetch){ev.preventDefault();
   var st=f.querySelector('.status'),bt=f.querySelector('button[type=submit]'),q=new URLSearchParams(new FormData(f)).toString(),h={'Content-Type':'application/x-www-form-urlencoded'};
   bt.disabled=true;st.classList.add('show');st.textContent='Starting your scan.';
@@ -597,7 +597,7 @@ def page(path, title, desc, body, schema=None, h_nopop=False, index=True):
 {'' if h_nopop else LEAD}
 
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v=1129b" defer></script>
 {REVIEW_TAG}
 </body>
 </html>
@@ -1022,7 +1022,7 @@ def contact():
     page("/terms/", "Terms of Use | Yoodle", "The terms that cover yoodle.com, Yoodle's free website accessibility scan and report, and calls booked through the site.",
          f'<section class="hero"><div class="wrap"><h1 class="md">Terms.</h1><div class="legal"><p class="small">Effective {legal.EFFECTIVE}</p>{legal.render(legal.TERMS)}</div></div></section>', [crumb_schema([("/", "Home"), ("", "Terms")])], h_nopop=True)
     page("/accessibility/thanks/", "Scan Requested | Yoodle", "Your accessibility scan request reached Yoodle. Book 30 minutes to review the report.",
-         f'<section class="hero"><div class="wrap"><h1>Got it.<span class="r">Your scan is queued.</span></h1><p class="lede" style="margin-top:32px">{"Your report is on its way to your inbox. It usually takes a few minutes." if SCANNER and SCANNER_EMAILS else "We will email your report."}</p><p class="lede">Next, book 30 minutes with Tim McCoy to talk through how to fix what it finds. You leave with an estimate and a remediation plan.</p><p>{book()}</p><p><a class="go" href="/work/">See the work while you wait.</a></p></div></section>', h_nopop=True, index=False)
+         f'<section class="hero"><div class="wrap"><h1>Got it.<span class="r">We have your request.</span></h1><p class="lede" style="margin-top:32px">{"Your report is on its way to your inbox. It usually takes a few minutes." if SCANNER and SCANNER_EMAILS else "The on-screen report could not start just now. We will run your scan and email the report within one business day."}</p><p class="lede">Next, book 30 minutes with Tim McCoy to talk through how to fix what it finds. You leave with an estimate and a remediation plan.</p><p>{book()}</p><p><a class="go" href="/work/">See the work while you wait.</a></p></div></section>', h_nopop=True, index=False)
     page("/404.html", "Page Not Found | Yoodle", "That page is not here. Find Yoodle's work, services and contact details.",
          '<section class="hero"><div class="wrap"><h1>Page not found.</h1><p class="lede" style="margin-top:32px">That page moved or never existed.</p><p><a class="go" href="/work/">See the work.</a> <a class="go" href="/">Go home.</a></p></div></section>', h_nopop=True, index=False)
 
