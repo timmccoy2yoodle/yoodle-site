@@ -61,7 +61,7 @@ ${r.discovery.notes.map(n => `<p class="mute">${e(n)}</p>`).join('')}
 <li>${o.videos ? `${plural(o.videos, 'video')} found. Captions are checked by hand.` : 'No video was found on the pages tested.'}</li>
 <li>${o.contrastToCheckByHand ? `${plural(o.contrastToCheckByHand, 'place')} where text sits over an image or gradient. Contrast there is checked by hand.` : 'No text over images needed a hand check.'}</li>
 ${o.thirdPartyFrames.length ? `<li>Embedded third-party tools the site owner may not control: ${o.thirdPartyFrames.map(f => e(f.host)).join(', ')}.</li>` : ''}
-${r.failedToLoad.length ? `<li>${plural(r.failedToLoad.length, 'page')} did not load and could not be tested.</li>` : ''}
+${r.failedToLoad.length ? `<li>${plural(r.failedToLoad.length, 'address')} listed for the site did not load and could not be tested${r.failedToLoad.some(f => /404|410/.test(f.error)) ? ', mostly pages the sitemap still lists but that no longer exist' : ''}.</li>` : ''}
 </ul>
 
 <h2>Pages tested.</h2>

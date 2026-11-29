@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+  command = ""
+
+[functions]
+  # Functions are packaged with their node_modules left as real folders (Netlify's default for .mjs files).
+  # These entries make sure files that are only read at run time ship too: Chrome's compressed binaries,
+  # and the packages loaded by name from inside the scan engine.
+  included_files = ["node_modules/@sparticuz/chromium/**", "node_modules/modern-tar/**", "node_modules/playwright-core/**", "node_modules/axe-core/axe.js", "node_modules/axe-core/axe.min.js", "node_modules/axe-core/package.json", "node_modules/nodemailer/**"]

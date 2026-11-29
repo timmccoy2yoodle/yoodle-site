@@ -1,0 +1,17 @@
+{
+  "name": "yoodle-scanner-netlify",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.1.2",
+    "@sparticuz/chromium": "158.0.0",
+    "axe-core": "^4.14.1",
+    "nodemailer": "^10.6.1",
+    "playwright-core": "1.65.1"
+  }
+}

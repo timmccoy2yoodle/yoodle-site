@@ -41,7 +41,9 @@ function parseRobots(txt) {
   return { sitemaps, disallow };
 }
 const locs = xml => [...xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]]+?)\s*(?:\]\]>)?\s*<\/loc>/gi)].map(m => m[1].replace(/&amp;/g, '&'));
-const isPage = u => !/\.(pdf|docx?|xlsx?|pptx?|zip|jpe?g|png|gif|webp|svg|mp4|mp3|ics|xml|json|css|js)(\?|$)/i.test(u);
+// A page is an address with no file extension, or one that web pages use. Sitemaps often list other files
+// (documents, feeds, CMS include files such as _nav.ounav), and those are not pages to test.
+const isPage = u => { try { const last = new URL(u).pathname.split('/').pop(); if (last.startsWith('_')) return false; const m = last.match(/\.([a-z0-9]+)$/i); return !m || /^(html?|aspx?|php\d?|jsp|cfm|shtml|do)$/i.test(m[1]); } catch { return false; } };
 
 async function discover(start) {
   const origin = start.origin, notes = [];
@@ -93,6 +95,8 @@ function sample(urls, home, cap) {
     for (const [, g] of lists) { if (picked.length >= cap) break; if (g[i] && !picked.includes(g[i])) { picked.push(g[i]); added = true; } }
     if (!added) break;
   }
-  return { picked, templates: lists.map(([k, g]) => ({ pattern: k, pages: g.length })) };
+  // Pages not picked, by template, so a page that turns out to be missing can be swapped for a sibling.
+  const spares = Object.fromEntries(lists.map(([k, g]) => [k, g.filter(x => !picked.includes(x))]));
+  return { picked, spares, templates: lists.map(([k, g]) => ({ pattern: k, pages: g.length })) };
 }
 module.exports = { UA, normalizeInput, assertPublic, discover, sample, templateKey };

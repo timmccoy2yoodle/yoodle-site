@@ -1,16 +1,20 @@
 // Runs the scan: discover pages, sample across templates, test each page with axe-core at desktop and phone widths.
-const fs = require('fs'), path = require('path');
-const { chromium } = require('playwright');
-const { UA, normalizeInput, assertPublic, discover, sample } = require('./discover');
-const { profile } = require('./profile');
-const { describe } = require('./classify');
-const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const AXE_VERSION = require('axe-core/package.json').version;
+const { chromium } = require('playwright-core');
+const { UA, normalizeInput, assertPublic, discover, sample, templateKey } = require('./discover.cjs');
+const { profile } = require('./profile.cjs');
+const { describe } = require('./classify.cjs');
+const axeCore = require('axe-core');
+const AXE = axeCore.source, AXE_VERSION = axeCore.version;
+// Chrome build made for serverless hosts. The same build runs locally, so tests match production.
+// It is an ES module, so it is loaded with import() rather than require().
+const launch = async () => { const sp = await import('@sparticuz/chromium'), sparticuz = sp.default || sp; return chromium.launch({ args: sparticuz.args, executablePath: await sparticuz.executablePath(), headless: true }); };
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'];
 const WIDTHS = [[1440, 900, 'desktop'], [375, 800, 'phone']];
 
 async function scan(rawUrl, opts = {}) {
   const cap = opts.cap || Number(process.env.PAGE_CAP) || 50;
+  const workers = opts.workers || 2, budgetMs = opts.budgetMs || 11 * 60 * 1000, t0 = Date.now();
+  const onProgress = opts.onProgress || (() => {});
   const log = opts.log || (() => {});
   const started = new Date();
   const input = normalizeInput(rawUrl);
@@ -32,14 +36,16 @@ async function scan(rawUrl, opts = {}) {
 
   const found = await discover(start);
   if (found.source === 'blocked') return { ok: false, input: input.href, site: start.origin, reason: found.notes[0], started, finished: new Date() };
-  const { picked, templates } = sample(found.urls, start.href, cap);
+  const { picked, spares, templates } = sample(found.urls, start.href, cap);
   log(`${found.total} pages found (${found.source}), ${templates.length} templates, testing ${picked.length}`);
 
-  const browser = await chromium.launch();
+  const browser = await launch();
+  onProgress(0, picked.length);
   const rules = new Map(), passed = new Map(), pages = [], thirdParty = new Map();
   let manualContrast = 0, pdfLinks = new Set(), forms = 0, videos = 0;
   try {
-    for (const url of picked) {
+    const todo = [...picked]; let doneCount = 0, swaps = 0;
+    const one = async url => {
       const rec = { url, title: '', status: null, error: null, issues: 0 };
       const seen = new Set();
       for (const [w, h, label] of WIDTHS) {
@@ -93,8 +99,15 @@ async function scan(rawUrl, opts = {}) {
         await ctx.close();
       }
       pages.push(rec); log(`${rec.error ? 'FAILED' : 'ok'} ${url}${rec.error ? ' (' + rec.error + ')' : ''}`);
-      await new Promise(r => setTimeout(r, 400)); // be polite to the site being scanned
-    }
+      // A listed page that no longer exists is swapped for another page of the same template, a limited number of times.
+      if (/^HTTP 4(04|10)$/.test(rec.error || '') && swaps < cap) { const next = (spares[templateKey(url)] || []).shift(); if (next) { swaps++; todo.push(next); picked.push(next); } }
+      onProgress(++doneCount, picked.length);
+      await new Promise(r => setTimeout(r, 300)); // be polite to the site being scanned
+    };
+    // A few pages at a time, and stop early if the time allowed for one scan is nearly used up.
+    await Promise.all(Array.from({ length: workers }, async () => { while (todo.length && Date.now() - t0 < budgetMs) await one(todo.shift()); }));
+    if (todo.length) found.notes.push(`The scan reached its time limit after ${pages.length} pages; ${todo.length} sampled pages were not tested.`);
+    pages.sort((a, b) => picked.indexOf(a.url) - picked.indexOf(b.url));
   } finally { await browser.close(); }
 
   const tested = pages.filter(p => !p.error);
@@ -102,7 +115,7 @@ async function scan(rawUrl, opts = {}) {
   const rank = { Critical: 0, Serious: 1, Moderate: 2, Minor: 3 };
   issues.sort((a, b) => a.advisory - b.advisory || rank[a.severity] - rank[b.severity] || b.count - a.count);
   const failedIds = new Set(rules.keys());
-  const { describe: d } = require('./classify');
+  const { describe: d } = require('./classify.cjs');
   const passes = [...passed.keys()].filter(id => !failedIds.has(id)).map(id => d({ id, tags: [], help: id })).filter(p => !/^ARIA|^[a-z-]+$/.test(p.name)).map(p => p.name);
 
   return {
