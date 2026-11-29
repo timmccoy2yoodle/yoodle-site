@@ -1,6 +1,6 @@
-# Terms and Privacy Policy for yoodle.com. Drafted Nov 27, 2026. Not yet reviewed by a lawyer.
+# Terms and Privacy Policy for yoodle.com. Drafted Nov 27, 2026, revised Nov 28. Not reviewed by a lawyer.
 # Each section: (heading, [blocks]); a block is a paragraph string or a list of bullet strings.
-EFFECTIVE = "November 27, 2026"
+EFFECTIVE = "November 28, 2026"
 
 TERMS = [
  ("1. Agreement", [
@@ -74,11 +74,11 @@ PRIVACY = [
  ("How we share it", [
   "We do not sell your personal information, and we do not share it for other companies&rsquo; advertising. We share it only with:",
   ["<strong>Service providers</strong> who work for us: Netlify (website hosting and form submissions), Google (analytics, calendar scheduling and email), the hosting provider that runs our scanner, and our email delivery provider.",
-   "<strong>AI software.</strong> We use AI software from Anthropic to help analyze scan results and draft reports and plans. A person at Yoodle reviews every report before it is sent.",
+   "<strong>AI software.</strong> Scan reports are produced automatically by our testing software. We use AI software from Anthropic to help build and check that software and to prepare remediation plans and estimates.",
    "<strong>Contractors</strong> who work on Yoodle projects under confidentiality obligations.",
    "<strong>Authorities or other parties</strong> when the law requires it, to protect our rights or others&rsquo; safety, or as part of a sale or reorganization of our business."]]),
  ("How long we keep it", [
-  "We keep form submissions, scan results and reports for up to 24 months after our last contact with you, and longer if you become a client or if the law requires it. Records of agreement to our Terms may be kept for as long as needed to show that agreement. You can ask us to delete your information sooner."]),
+  "We keep form submissions, scan results and reports for up to 12 months after our last contact with you, and longer if you become a client or if the law requires it. Records of agreement to our Terms may be kept for as long as needed to show that agreement. You can ask us to delete your information sooner."]),
  ("Your choices", [
   ["<strong>See, correct or delete.</strong> Ask what we hold about you, or ask us to correct or delete it, through the <a href=\"/contact/\">contact form</a>. We respond within 30 days.",
    "<strong>Stop follow-up.</strong> Tell us and we will stop contacting you about a report or service.",
