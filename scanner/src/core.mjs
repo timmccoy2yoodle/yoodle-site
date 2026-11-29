@@ -49,7 +49,7 @@ export async function accept(d, ip) {
   const twinKey = "req/" + sha(email + "|" + url), twin = await db.get(twinKey)
   if (twin && Date.now() - twin.at < 30 * 60 * 1000) { const j = await getJob(twin.id); if (j) return { job: j, existing: true } }
   const agreed = /^(yes|on|true|1)$/i.test(String(d.agree || ""))
-  const job = { id: rid(8), token: rid(16), status: "queued", created: new Date().toISOString(), name: String(d.name || "").slice(0, 120), email, organization: String(d.organization || "").slice(0, 160), url, test: d.__test === true }
+  const job = { id: rid(8), token: rid(16), status: "queued", created: new Date().toISOString(), name: String(d.name || "").slice(0, 120), email, organization: String(d.organization || "").slice(0, 160), url, test: d.__test === true, testMail: d.__test === true && d.__mail ? String(d.__mail) : undefined }
   // The form requires a tick confirming authorization and agreement to the Terms. Keep the record; never scan without it.
   job.consent = { agreed, termsVersion: String(d["terms-version"] || "").slice(0, 20), at: job.created, ip: String(ip || "").slice(0, 60) }
   if (!agreed) {
@@ -64,9 +64,9 @@ export async function accept(d, ip) {
 
 export async function deliver(job, BASE) {
   const c = cfg(); job.status = "sent"; job.sent = new Date().toISOString(); await saveJob(job)
-  if (job.test) { job.mail = "test run, no email"; return }
+  if (job.test && !job.testMail) { job.mail = "test run, no email"; return }
   const host = new URL(job.result.site).host
-  job.mail = await mail(job.email, `Your accessibility report for ${host}`, `Hi ${job.name || "there"},\n\nYour accessibility report for ${host} is ready:\n${BASE}/r/${job.token}\n\nIt shows what passed and what failed on the pages we tested. It is an automated scan, which is the start, not a certification.\n\nNext step: book 30 minutes with me to talk through how to fix it. You will leave with an estimate and a remediation plan.\n${c.BOOK}\n\nReply to this email with any questions.\n\nTim McCoy\nYoodle`).catch((e) => "email failed: " + e.message)
+  job.mail = await mail(job.testMail || job.email, `Your accessibility report for ${host}`, `Hi ${job.name || "there"},\n\nYour accessibility report for ${host} is ready:\n${BASE}/r/${job.token}\n\nIt shows what passed and what failed on the pages we tested. It is an automated scan, which is the start, not a certification.\n\nNext step: book 30 minutes with me to talk through how to fix it. You will leave with an estimate and a remediation plan.\n${c.BOOK}\n\nReply to this email with any questions.\n\nTim McCoy\nYoodle`).catch((e) => "email failed: " + e.message)
 }
 
 // Runs one scan start to finish. Called by the background function; safe to call twice for the same job.
@@ -125,7 +125,7 @@ export async function handle(req, context = {}) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors })
     if (req.method !== "POST" || !okOrigin) return json({ message: "Not allowed." }, 403, cors)
     const raw = await req.text(), d = /json/.test(req.headers.get("content-type") || "") ? JSON.parse(raw) : Object.fromEntries(new URLSearchParams(raw))
-    delete d.__test
+    delete d.__test; delete d.__mail
     const out = await accept(d, context.ip || "")
     if (!out.job) return json({ message: out.msg }, out.code, cors)
     if (!out.existing) await kick(req, out.job.id)
@@ -134,7 +134,7 @@ export async function handle(req, context = {}) {
 
   if (req.method === "POST" && u.pathname === "/hooks/scan-request") {
     if (!same(u.searchParams.get("token"), c.HOOK_TOKEN)) return text("forbidden", 403)
-    const raw = JSON.parse(await req.text()), d = raw.data || raw; delete d.__test
+    const raw = JSON.parse(await req.text()), d = raw.data || raw; delete d.__test; delete d.__mail
     const out = await accept(d, raw.ip || d.ip || "")
     if (out.job && !out.existing) await kick(req, out.job.id)
     return json(out.job ? { queued: out.job.id } : { message: out.msg }, out.job || out.held ? 202 : out.code)
