@@ -40,7 +40,7 @@ async function overLimit(who) { // at most 3 scans per requester per day
 // One entry point for the website form and the Netlify webhook. Returns { job } or { code, msg }.
 export async function accept(d, ip) {
   const c = cfg()
-  if (d["company-site"]) return { code: 200, msg: "ignored" } // honeypot field was filled in
+  if (d["trap-7q"] || d["company-site"]) return { code: 200, msg: "ignored" } // honeypot field was filled in
   const email = String(d.email || "").trim().toLowerCase()
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { code: 400, msg: "A work email is required." }
   let url; try { url = discoverLib.normalizeInput(d.url).href } catch { return { code: 400, msg: "A website address is required." } }

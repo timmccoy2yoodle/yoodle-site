@@ -395,10 +395,10 @@ var live=/(^|\.)yoodle\.com$|\.netlify\.app$/.test(location.hostname);
 var SCN='__SCANNER__';
 d.querySelectorAll('form.f').forEach(function(f){f.addEventListener('submit',function(ev){
  if(SCN&&f.getAttribute('name')==='scan-request'&&f.checkValidity()&&window.fetch){ev.preventDefault();
-  var st=f.querySelector('.status'),bt=f.querySelector('button[type=submit]'),q=new URLSearchParams(new FormData(f)).toString(),h={'Content-Type':'application/x-www-form-urlencoded'};
+  var st=f.querySelector('.status'),bt=f.querySelector('button[type=submit]'),fd=new FormData(f),q=new URLSearchParams(fd).toString(),h={'Content-Type':'application/x-www-form-urlencoded'};
   bt.disabled=true;st.classList.add('show');st.textContent='Starting your scan.';
   fetch('/',{method:'POST',headers:h,body:q}).catch(function(){});
-  fetch(SCN+'/api/scan',{method:'POST',headers:h,body:q}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(o){
+  fd.delete('trap-7q');fetch(SCN+'/api/scan',{method:'POST',headers:h,body:new URLSearchParams(fd).toString()}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(o){
    if(o.ok&&o.j.report){location.href=o.j.report}else if(o.j&&o.j.message&&o.j.message.indexOf('Too many')===0){bt.disabled=false;st.textContent=o.j.message}else{location.href=f.getAttribute('action')}
   }).catch(function(){location.href=f.getAttribute('action')});return}
  var s=f.querySelector('.status');
@@ -498,8 +498,8 @@ def field(id, label, type="text", req=True, ac="", pre=""):
     return f'<div><label for="{pre}{id}">{label}</label><input id="{pre}{id}" name="{id}" type="{type}"{a}{r}></div>'
 
 def form(name, fields, button, pre="", action="/thanks/", note=""):
-    return f'''<form class="f" name="{name}" method="POST" action="{action}" data-netlify="true" netlify-honeypot="company-site" novalidate>
-<input type="hidden" name="form-name" value="{name}"><p class="hp"><label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>
+    return f'''<form class="f" name="{name}" method="POST" action="{action}" data-netlify="true" netlify-honeypot="trap-7q" novalidate>
+<input type="hidden" name="form-name" value="{name}"><p class="hp"><label>Leave this empty <input name="trap-7q" tabindex="-1" autocomplete="off"></label></p>
 {"".join(field(*f, pre=pre) for f in fields)}
 {note}<div><button class="btn" type="submit">{button}</button></div><p class="status" role="status" aria-live="polite"></p></form>'''
 
@@ -597,7 +597,7 @@ def page(path, title, desc, body, schema=None, h_nopop=False, index=True):
 {'' if h_nopop else LEAD}
 
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
-<script src="/js/site.js?v=1129b" defer></script>
+<script src="/js/site.js?v=1129c" defer></script>
 {REVIEW_TAG}
 </body>
 </html>
