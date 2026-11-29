@@ -484,7 +484,7 @@ TERMS_VERSION = "2026-11-28"
 # is an ordinary Netlify form and reports are sent by hand. Once set, the form shows the report on screen in minutes.
 SCANNER = "https://yoodle-scanner.netlify.app"
 # True once the scanner has email sending set up (SMTP_URL). Until then the copy must not promise an emailed report.
-SCANNER_EMAILS = False
+SCANNER_EMAILS = True
 def book(label="Book 30 minutes", cls="btn"):
     return f'<a class="{cls}" href="{BOOK}" target="_blank" rel="noopener">{label}<span class="vh"> (opens Google Calendar in a new tab)</span></a>'
 
@@ -597,7 +597,7 @@ def page(path, title, desc, body, schema=None, h_nopop=False, index=True):
 {'' if h_nopop else LEAD}
 
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
-<script src="/js/site.js?v=1129c" defer></script>
+<script src="/js/site.js?v=1129d" defer></script>
 {REVIEW_TAG}
 </body>
 </html>
@@ -1022,7 +1022,7 @@ def contact():
     page("/terms/", "Terms of Use | Yoodle", "The terms that cover yoodle.com, Yoodle's free website accessibility scan and report, and calls booked through the site.",
          f'<section class="hero"><div class="wrap"><h1 class="md">Terms.</h1><div class="legal"><p class="small">Effective {legal.EFFECTIVE}</p>{legal.render(legal.TERMS)}</div></div></section>', [crumb_schema([("/", "Home"), ("", "Terms")])], h_nopop=True)
     page("/accessibility/thanks/", "Scan Requested | Yoodle", "Your accessibility scan request reached Yoodle. Book 30 minutes to review the report.",
-         f'<section class="hero"><div class="wrap"><h1>Got it.<span class="r">We have your request.</span></h1><p class="lede" style="margin-top:32px">{"Your report is on its way to your inbox. It usually takes a few minutes." if SCANNER and SCANNER_EMAILS else "The on-screen report could not start just now. We will run your scan and email the report within one business day."}</p><p class="lede">Next, book 30 minutes with Tim McCoy to talk through how to fix what it finds. You leave with an estimate and a remediation plan.</p><p>{book()}</p><p><a class="go" href="/work/">See the work while you wait.</a></p></div></section>', h_nopop=True, index=False)
+         f'<section class="hero"><div class="wrap"><h1>Got it.<span class="r">We have your request.</span></h1><p class="lede" style="margin-top:32px">The on-screen report could not start just now. We will run your scan and email the report within one business day.</p><p class="lede">Next, book 30 minutes with Tim McCoy to talk through how to fix what it finds. You leave with an estimate and a remediation plan.</p><p>{book()}</p><p><a class="go" href="/work/">See the work while you wait.</a></p></div></section>', h_nopop=True, index=False)
     page("/404.html", "Page Not Found | Yoodle", "That page is not here. Find Yoodle's work, services and contact details.",
          '<section class="hero"><div class="wrap"><h1>Page not found.</h1><p class="lede" style="margin-top:32px">That page moved or never existed.</p><p><a class="go" href="/work/">See the work.</a> <a class="go" href="/">Go home.</a></p></div></section>', h_nopop=True, index=False)
 
