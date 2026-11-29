@@ -16,7 +16,7 @@ function setF(k){var n=0;cards.forEach(function(c){var on=k==='all'||c.getAttrib
 fb.forEach(function(b){b.addEventListener('click',function(){setF(b.getAttribute('data-f'));if(history.replaceState)try{history.replaceState(null,'','#'+b.getAttribute('data-f'))}catch(_){}})});
 if(fb.length&&location.hash){var k=location.hash.slice(1);if(d.querySelector('[data-f="'+k+'"]'))setF(k)}
 var live=/(^|\.)yoodle\.com$|\.netlify\.app$/.test(location.hostname);
-var SCN='';
+var SCN='https://yoodle-scanner.netlify.app';
 d.querySelectorAll('form[data-netlify]').forEach(function(f){f.addEventListener('submit',function(ev){
  if(SCN&&f.getAttribute('name')==='scan-request'&&f.checkValidity()&&window.fetch){ev.preventDefault();
   var st=f.querySelector('.status'),bt=f.querySelector('button[type=submit]'),q=new URLSearchParams(new FormData(f)).toString(),h={'Content-Type':'application/x-www-form-urlencoded'};

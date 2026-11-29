@@ -482,7 +482,9 @@ BOOK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ19B4FB
 TERMS_VERSION = "2026-11-28"
 # Address of the scanner service (see scanner/README.md), no trailing slash. While this is empty the scan form
 # is an ordinary Netlify form and reports are sent by hand. Once set, the form shows the report on screen in minutes.
-SCANNER = ""
+SCANNER = "https://yoodle-scanner.netlify.app"
+# True once the scanner has email sending set up (SMTP_URL). Until then the copy must not promise an emailed report.
+SCANNER_EMAILS = False
 def book(label="Book 30 minutes", cls="btn"):
     return f'<a class="{cls}" href="{BOOK}" target="_blank" rel="noopener">{label}<span class="vh"> (opens Google Calendar in a new tab)</span></a>'
 
@@ -978,13 +980,13 @@ def accessibility():
            ("Is the report a certification of ADA compliance?", "No. The report is an automated test of a sample of your pages. It is general information, not legal advice and not a certification. A conformance report comes after the fixes, the manual checks and a retest.")]
     body = f'''<section class="hero"><div class="wrap"><p class="tag">Websites that work for everyone.</p><h1>ADA website compliance.<span class="r">Before the deadline.</span></h1>
 <div class="herogrid"><div><h2 style="font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:18px" id="scan">Get your free report.</h2>{form("scan-request", SCAN_FIELDS, "Send my free report", action="/accessibility/thanks/")}
-<p class="small" style="margin-top:12px">Free. Any website, any platform. {"Your report opens on screen in a few minutes and is emailed to you." if SCANNER else "We email your report."}</p></div>
+<p class="small" style="margin-top:12px">Free. Any website, any platform. {("Your report opens on screen in a few minutes and is emailed to you." if SCANNER_EMAILS else "Your report opens on screen in a few minutes.") if SCANNER else "We email your report."}</p></div>
 <p class="lede" style="margin:0">Tell us your web address. We test it against WCAG 2.1 AA and send you what passes and what fails. Then we fix it in your site's own code.</p></div></div></section>
 <section class="dark" style="padding:clamp(48px,7vw,96px) 0"><div class="wrap two" style="align-items:end"><p class="big" style="font-size:clamp(3.4rem,10vw,8rem);margin:0">April 26, 2027.</p>
 <p class="lede">The ADA Title II web deadline for larger governments and most public colleges. Smaller governments and special districts have until April 26, 2028.</p></div></section>
 <section><div class="wrap"><h2>Approach.</h2><ol class="rows">
 <li><span class="idx" aria-hidden="true">01</span><h3>Send your URL.</h3><p>We read your sitemap, test your pages against WCAG 2.1 AA and note your platform and page templates.</p></li>
-<li><span class="idx" aria-hidden="true">02</span><h3>Read your report.</h3><p>{"Ready in minutes, on screen and by email. " if SCANNER else ""}What passes, what fails, where it is and who it affects, in plain language.</p></li>
+<li><span class="idx" aria-hidden="true">02</span><h3>Read your report.</h3><p>{("Ready in minutes, on screen and by email. " if SCANNER_EMAILS else "Ready in minutes, on screen. ") if SCANNER else ""}What passes, what fails, where it is and who it affects, in plain language.</p></li>
 <li><span class="idx" aria-hidden="true">03</span><h3>Talk it through.</h3><p>Book 30 minutes with Tim McCoy. We walk through your report together, and you leave with an estimate and a remediation plan.</p></li>
 <li><span class="idx" aria-hidden="true">04</span><h3>We fix it.</h3><p>In your site&rsquo;s own code and content. No overlay, no widget.</p></li>
 <li><span class="idx" aria-hidden="true">05</span><h3>Retest and report.</h3><p>Manual checks, a retest and a conformance report you can show your board or counsel.</p></li></ol></div></section>
@@ -1020,7 +1022,7 @@ def contact():
     page("/terms/", "Terms of Use | Yoodle", "The terms that cover yoodle.com, Yoodle's free website accessibility scan and report, and calls booked through the site.",
          f'<section class="hero"><div class="wrap"><h1 class="md">Terms.</h1><div class="legal"><p class="small">Effective {legal.EFFECTIVE}</p>{legal.render(legal.TERMS)}</div></div></section>', [crumb_schema([("/", "Home"), ("", "Terms")])], h_nopop=True)
     page("/accessibility/thanks/", "Scan Requested | Yoodle", "Your accessibility scan request reached Yoodle. Book 30 minutes to review the report.",
-         f'<section class="hero"><div class="wrap"><h1>Got it.<span class="r">Your scan is queued.</span></h1><p class="lede" style="margin-top:32px">{"Your report is on its way to your inbox. It usually takes a few minutes." if SCANNER else "We will email your report."}</p><p class="lede">Next, book 30 minutes with Tim McCoy to talk through how to fix what it finds. You leave with an estimate and a remediation plan.</p><p>{book()}</p><p><a class="go" href="/work/">See the work while you wait.</a></p></div></section>', h_nopop=True, index=False)
+         f'<section class="hero"><div class="wrap"><h1>Got it.<span class="r">Your scan is queued.</span></h1><p class="lede" style="margin-top:32px">{"Your report is on its way to your inbox. It usually takes a few minutes." if SCANNER and SCANNER_EMAILS else "We will email your report."}</p><p class="lede">Next, book 30 minutes with Tim McCoy to talk through how to fix what it finds. You leave with an estimate and a remediation plan.</p><p>{book()}</p><p><a class="go" href="/work/">See the work while you wait.</a></p></div></section>', h_nopop=True, index=False)
     page("/404.html", "Page Not Found | Yoodle", "That page is not here. Find Yoodle's work, services and contact details.",
          '<section class="hero"><div class="wrap"><h1>Page not found.</h1><p class="lede" style="margin-top:32px">That page moved or never existed.</p><p><a class="go" href="/work/">See the work.</a> <a class="go" href="/">Go home.</a></p></div></section>', h_nopop=True, index=False)
 
