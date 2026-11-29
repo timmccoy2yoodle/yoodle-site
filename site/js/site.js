@@ -16,7 +16,15 @@ function setF(k){var n=0;cards.forEach(function(c){var on=k==='all'||c.getAttrib
 fb.forEach(function(b){b.addEventListener('click',function(){setF(b.getAttribute('data-f'));if(history.replaceState)try{history.replaceState(null,'','#'+b.getAttribute('data-f'))}catch(_){}})});
 if(fb.length&&location.hash){var k=location.hash.slice(1);if(d.querySelector('[data-f="'+k+'"]'))setF(k)}
 var live=/(^|\.)yoodle\.com$|\.netlify\.app$/.test(location.hostname);
+var SCN='';
 d.querySelectorAll('form[data-netlify]').forEach(function(f){f.addEventListener('submit',function(ev){
+ if(SCN&&f.getAttribute('name')==='scan-request'&&f.checkValidity()&&window.fetch){ev.preventDefault();
+  var st=f.querySelector('.status'),bt=f.querySelector('button[type=submit]'),q=new URLSearchParams(new FormData(f)).toString(),h={'Content-Type':'application/x-www-form-urlencoded'};
+  bt.disabled=true;st.classList.add('show');st.textContent='Starting your scan.';
+  fetch('/',{method:'POST',headers:h,body:q}).catch(function(){});
+  fetch(SCN+'/api/scan',{method:'POST',headers:h,body:q}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(o){
+   if(o.ok&&o.j.report){location.href=o.j.report}else if(o.j&&o.j.message&&o.j.message.indexOf('Too many')===0){bt.disabled=false;st.textContent=o.j.message}else{location.href=f.getAttribute('action')}
+  }).catch(function(){location.href=f.getAttribute('action')});return}
  var s=f.querySelector('.status');
  f.querySelectorAll('.err').forEach(function(x){x.remove()});f.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')});
  if(!f.checkValidity()){ev.preventDefault();var bads=[].slice.call(f.querySelectorAll('input:invalid,textarea:invalid,select:invalid'));
