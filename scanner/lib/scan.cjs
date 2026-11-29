@@ -47,6 +47,7 @@ async function scan(rawUrl, opts = {}) {
     const todo = [...picked]; let doneCount = 0, swaps = 0;
     const one = async url => {
       const rec = { url, title: '', status: null, error: null, issues: 0 };
+      const mine = new Map(); // this page's issues by rule, for the live progress feed
       const seen = new Set();
       for (const [w, h, label] of WIDTHS) {
         const ctx = await browser.newContext({ viewport: { width: w, height: h }, userAgent: UA + ' ' + label, bypassCSP: true, reducedMotion: 'reduce' });
@@ -85,6 +86,7 @@ async function scan(rawUrl, opts = {}) {
             for (const n of v.nodes) {
               const key = v.id + '|' + n.target; if (seen.has(key)) continue; seen.add(key);
               agg.count++; agg.pages.add(url); rec.issues++;
+              if (!mine.has(v.id)) mine.set(v.id, { v, n: 0 }); mine.get(v.id).n++;
               if (agg.samples.length < 3) agg.samples.push({ url, target: n.target, html: n.html });
             }
           }
@@ -101,7 +103,10 @@ async function scan(rawUrl, opts = {}) {
       pages.push(rec); log(`${rec.error ? 'FAILED' : 'ok'} ${url}${rec.error ? ' (' + rec.error + ')' : ''}`);
       // A listed page that no longer exists is swapped for another page of the same template, a limited number of times.
       if (/^HTTP 4(04|10)$/.test(rec.error || '') && swaps < cap) { const next = (spares[templateKey(url)] || []).shift(); if (next) { swaps++; todo.push(next); picked.push(next); } }
-      onProgress(++doneCount, picked.length);
+      // The two most common WCAG failures on this page, in plain words, for the progress page.
+      const top = [...mine.values()].map(m => ({ d: describe(m.v), n: m.n })).filter(m => !m.d.advisory).sort((a, b) => b.n - a.n).slice(0, 2).map(m => ({ name: m.d.name, n: m.n }));
+      const wcagIssues = [...mine.values()].filter(m => !describe(m.v).advisory).reduce((t, m) => t + m.n, 0);
+      onProgress(++doneCount, picked.length, { url, error: rec.error, issues: wcagIssues, top });
       await new Promise(r => setTimeout(r, 300)); // be polite to the site being scanned
     };
     // A few pages at a time, and stop early if the time allowed for one scan is nearly used up.

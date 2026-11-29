@@ -27,7 +27,7 @@ function render(job, opts = {}) {
   const date = new Date(r.finished).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const wcag = r.issues.filter(i => !i.advisory), adv = r.issues.filter(i => i.advisory);
   const o = r.outside;
-  const head = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Accessibility scan: ${e(host)} | Yoodle</title><style>${CSS}</style></head><body>
+  const head = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Accessibility scan: ${e(host)} | Yoodle</title><script>try{if(sessionStorage.getItem('yready')){sessionStorage.removeItem('yready');if(document.hidden){var t=document.title;document.title='Report ready: '+t;document.addEventListener('visibilitychange',function(){if(!document.hidden)document.title=t})}}}catch(_){}</script><style>${CSS}</style></head><body>
 <header><div class="w"><a class="brand" href="https://yoodle.com/">yoodle<span>.</span></a></div></header><main class="w">`;
   if (!r.ok) return head + `<h1>We could not scan ${e(host)}.</h1><p class="lede">${e(r.reason)}</p></main></body></html>`;
   return head + `
