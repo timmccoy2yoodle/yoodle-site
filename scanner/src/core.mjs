@@ -11,7 +11,7 @@ const cfg = () => ({
   ADMIN_KEY: env("ADMIN_KEY"), HOOK_TOKEN: env("HOOK_TOKEN"), INTERNAL_KEY: env("INTERNAL_KEY"),
   AUTO_SEND: env("AUTO_SEND") !== "0",
   ORIGINS: (env("SITE_ORIGINS") || "https://yoodle.com,https://www.yoodle.com").split(",").map((x) => x.trim()),
-  NOTIFY: env("NOTIFY_EMAIL") || "tim@yoodle.com", FROM: env("MAIL_FROM") || "Yoodle <hello@yoodle.com>",
+  NOTIFY: env("NOTIFY_EMAIL") || "tim@yoodle.com", FROM: env("MAIL_FROM") || "Yoodle <tim@brandsthatspeak.com>", REPLY: env("MAIL_REPLY_TO") || "tim@yoodle.com",
   KEEP_DAYS: Number(env("KEEP_DAYS")) || 365,
   BOOK: env("BOOKING_URL") || "https://calendar.google.com/calendar/appointments/schedules/AcZssZ19B4FBJCID1vLALGmp7HljuV-Cma5K1_z87p5Yf5_WTdactEM9nSq5C4BJ1KBa7WeHK_F0_JLf?gv=true",
 })
@@ -28,7 +28,7 @@ const jobForToken = async (t) => { if (!/^[a-f0-9]{32}$/.test(t)) return null; c
 
 // Email goes out over SMTP when SMTP_URL is set. Without it, each message is kept in the outbox so nothing is lost.
 export async function mail(to, subject, text) {
-  const c = cfg(), msg = { from: c.FROM, to, subject, text, at: new Date().toISOString() }
+  const c = cfg(), msg = { from: c.FROM, replyTo: c.REPLY, to, subject, text, at: new Date().toISOString() }
   if (env("SMTP_URL")) { const nodemailer = (await import("nodemailer")).default; await nodemailer.createTransport(env("SMTP_URL")).sendMail(msg); return "sent" }
   await db.set("outbox/" + Date.now() + "-" + rid(3), msg); console.log(`[mail not configured] to ${to}: ${subject}`); return "saved to outbox"
 }
