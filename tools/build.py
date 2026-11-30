@@ -247,7 +247,7 @@ details.cap p{margin:0 0 20px;max-width:60ch;opacity:.86}
 .bleed img{display:block;width:100%;height:clamp(300px,52vw,820px);object-fit:cover;object-position:50% 35%}
 .vids,.made{display:grid;gap:clamp(10px,1.4vw,20px);margin-top:clamp(32px,5vw,64px)}
 .vids{grid-template-columns:repeat(3,minmax(0,1fr))}
-.made{grid-template-columns:minmax(0,300px) minmax(0,300px) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px)}
+.made{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px)}
 .vids figure,.made figure{margin:0;min-width:0}
 .vids video,.made img,.made video{display:block;width:100%;border-radius:6px;object-fit:cover;background:#e7e2d8}
 .vids video{aspect-ratio:4/3}.made video,.yt{aspect-ratio:9/16}
@@ -263,6 +263,51 @@ details.cap p{margin:0 0 20px;max-width:60ch;opacity:.86}
 .laptop img{display:block;width:100%;height:auto;border-radius:4px}
 .laptop .base{height:clamp(8px,1.4vw,16px);background:#c9c5bb;border-radius:0 0 14px 14px;margin:0 -5.5%}
 .vids figcaption,.made figcaption{font-size:.9rem;color:var(--mute);margin-top:8px}
+/* Bridal page: devices and the blush band (Tim, Nov 30 2026: look like what a shop owner needs, balanced with Yoodle) */
+.blush{background:#F3E6E1}
+.bhero{padding-top:clamp(120px,14vw,170px);padding-bottom:clamp(48px,7vw,96px)}
+.bhero h1{font-size:clamp(2.8rem,5.6vw,5.6rem)}
+.bhero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.bhero .proof{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.bhero .proof li{background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.95rem}
+.stack{position:relative;padding:0 0 12% 14%}
+.stack .laptop{margin:0;padding:0;max-width:none}
+.stack .phone{position:absolute;left:0;bottom:0;width:31%}
+.laptop .scr img{aspect-ratio:1280/721;object-fit:cover;object-position:top}
+.phone{position:relative;width:min(100%,270px);margin:0 auto;aspect-ratio:9/19;border-radius:clamp(26px,4vw,42px);background:#141414;padding:clamp(6px,.9vw,10px);box-shadow:0 30px 60px -30px #0006}
+.phone::before{content:"";position:absolute;top:clamp(10px,1.4vw,16px);left:50%;transform:translateX(-50%);width:30%;height:clamp(10px,1.6vw,18px);background:#141414;border-radius:999px;z-index:3}
+.phone .sc{position:relative;height:100%;border-radius:clamp(20px,3.2vw,34px);overflow:hidden;background:#fff;color:#111;font-size:clamp(10px,1vw,13px);line-height:1.35;display:flex;flex-direction:column}
+.ig .top{display:flex;align-items:center;gap:8px;padding:34px 12px 8px;font-weight:700}
+.ig .av{width:26px;height:26px;border-radius:50%;background:#2c2a6f;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:0 0 auto}
+.ig .av.vr{background:#1c2340}
+.ig .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ig .acts{display:flex;gap:12px;padding:8px 12px 2px;font-size:1.3em}
+.ig .cap{padding:4px 12px 12px;margin:0}
+.ig .cap b{margin-right:4px}
+.short video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.short .ov{position:absolute;left:0;right:0;bottom:0;padding:60px 14px 16px;background:linear-gradient(transparent,#000c);color:#fff;z-index:2}
+.short .lab{position:absolute;top:34px;left:14px;z-index:2;color:#fff;font-weight:700;letter-spacing:.02em}
+.short .side{position:absolute;right:10px;bottom:90px;z-index:2;display:grid;gap:14px;color:#fff;text-align:center;font-size:.85em}
+.wire .sc{background:#efede8;font-family:ui-monospace,Menlo,Consolas,monospace;padding:40px 14px 14px;gap:10px;font-size:12px}
+.tools .phone{width:min(100%,300px)}
+.wire .bx,.qboard .bx{border:1.5px dashed #8a8780;border-radius:8px;padding:10px;background:#fff}
+.wire .lb,.qboard .lb{font-size:.85em;text-transform:uppercase;letter-spacing:.06em;color:#5f5c56}
+.wire .row,.qboard .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #d8d5ce;padding:6px 0}
+.wire .btnw,.qboard .btnw{background:#111;color:#fff;border-radius:8px;text-align:center;padding:9px}
+.devs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:clamp(28px,4vw,48px);align-items:start}
+.devs figure{margin:0;min-width:0}
+.devs figcaption,.showfig figcaption{font-size:.95rem;margin-top:14px;text-align:center}
+.showrow{margin-top:clamp(56px,8vw,112px)}
+.showrow h3{font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spacing:-.02em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.showfig{margin:clamp(20px,3vw,32px) 0 0}.showfig .laptop{margin-top:0}
+.tools{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.qboard .scr{background:#2a2a28}
+.qboard .sc{background:#efede8;font-family:ui-monospace,Menlo,Consolas,monospace;aspect-ratio:16/9;padding:clamp(10px,2vw,24px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(8px,1.5vw,18px);border-radius:4px;font-size:clamp(9px,1.05vw,14px);aspect-ratio:16/8}
+@media (max-width:860px){.bhero .g{grid-template-columns:1fr}.devs{grid-template-columns:1fr 1fr}.devs figure:last-child{grid-column:1/-1}.devs figure:last-child .phone{width:min(100%,240px)}.tools{grid-template-columns:1fr}}
+@media (max-width:480px){.devs{grid-template-columns:1fr}.devs .phone{width:min(100%,250px)}}
 .vidbar{margin:10px 0 0}
 .vidbtn{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
 .vidbtn:hover{background:var(--ink);color:var(--bg)}
@@ -900,10 +945,19 @@ def bridal():
            ("What results have you produced?", "From January to September 2026, against the same months of 2025, revenue at the three Savvy Bridal stores rose 35% while ad spend rose 7%."),
            ("Will you work with a shop in my city?", "Let's have a conversation. Every prospective client is evaluated individually."),
            ("How long is an engagement?", "Six months. In the first 90 days we set up everything your marketing runs on: the plan, the budget, the tools and the people. In the next three, we train your team to run it without us.")]
-    body = f'''<section class="hero"><div class="wrap"><p class="tag">Bridal</p><h1>Bridal marketing.<span class="r">Proven in five stores.</span></h1>
-<div class="herogrid"><p class="lede" style="margin:0">You opened a bridal shop to dress brides, not to run a marketing department. We bring the marketing leader, the agency and the tools, and we build your team. It is the model behind the five Savvy Bridal and Vow Ready stores.</p>
-<p style="margin:0"><a class="btn" href="#talk">Talk about your shop</a></p></div></div></section>
-<figure class="bleed"><img src="/img/bridal/hero-three-brides-1600.webp" srcset="/img/bridal/hero-three-brides-960.webp 960w, /img/bridal/hero-three-brides-1600.webp 1600w" sizes="100vw" alt="Three brides in Savvy Bridal gowns posed around an arched mirror in a white studio" width="1600" height="1067"></figure>
+    sites = [("savvy-home", "Savvy Bridal home page", "https://savvybridalboutique.com/", "The Savvy Bridal home page: a bride in a strapless lace gown beside the headline Finding the One Should Feel Effortless, with Book Your Appointment and What to Expect buttons"),
+             ("savvy-ftl", "Savvy Bridal Fort Lauderdale", "https://savvybridalboutique.com/fort-lauderdale/", "The Savvy Bridal Fort Lauderdale page: the store team photo, a Book Fort Lauderdale button and a 5.0 rating from 400+ Google reviews"),
+             ("savvy-book", "Savvy Bridal booking", "https://savvybridalboutique.com/book/", "The Savvy Bridal booking page: Choose Your Savvy Bridal Boutique, with a photo of a private suite for each of the three stores"),
+             ("vow-home", "Vow Ready home page", "https://vowready.com/", "The Vow Ready home page: three brides behind the headline Designer Wedding Dresses. Ready Today., with Shop Kansas City and Shop St. Louis buttons"),
+             ("vow-kc", "Vow Ready Kansas City", "https://vowready.com/kansas-city/", "The Vow Ready Kansas City page: two stylists in a fitting room beside Book Kansas City and Get directions buttons")]
+    def ig(img, alt, av, cls, handle, cap, likes):
+        return f'''<div class="phone ig"><div class="sc"><div class="top" aria-hidden="true"><span class="av {cls}">{av}</span>{handle}</div><img class="ph" src="/img/bridal/{img}" alt="{alt}" loading="lazy" width="960" height="640"><div class="acts" aria-hidden="true">&#9825; &#9711; &#10148;</div><p class="cap"><b>{handle}</b>{cap}</p><p class="cap small" style="padding-top:0;color:#6b6861" aria-hidden="true">{likes} likes</p></div></div>'''
+    body = f'''<section class="blush bhero"><div class="wrap g"><div><p class="tag">For bridal shop owners</p><h1>Bridal marketing.<span class="r">Proven in five stores.</span></h1>
+<p class="lede" style="margin-top:24px">You opened a bridal shop to dress brides, not to run a marketing department. We bring the marketing leader, the agency and the tools, and we build your team. It&rsquo;s the model behind the five Savvy Bridal and Vow Ready stores.</p>
+<p style="margin-top:28px"><a class="btn" href="#talk">Talk about your shop</a></p>
+<ul class="proof" aria-label="Savvy Bridal results, January to September 2026 against 2025"><li>Revenue +35%</li><li>Ad spend +7%</li><li>Fort Lauderdale +128%</li></ul></div>
+<div class="stack" aria-label="Examples of the work"><figure class="laptop" style="margin:0"><div class="scr"><img src="/img/bridal/mock/savvy-home.webp" alt="{sites[0][3]}" width="1280" height="721"></div><div class="base" aria-hidden="true"></div></figure>
+{ig("hero-three-brides-960.webp", "Three brides in Savvy Bridal gowns around an arched mirror", "SB", "", "savvybridal", " Three suites, three brides, one Saturday. Book yours for December.", "1,284")}</div></div></section>
 <section class="tight"><div class="wrap two"><h2>You have tried the pieces.</h2><div><p class="lede">An agency that reports clicks. A social media hire with nobody to direct her. Software nobody finished setting up.</p>
 <p>Each one is a piece, and nobody owns the whole. A shop grows when one person leads marketing and has the hands to carry out the plan. That is the service: a fractional CMO inside your shop, with Yoodle behind him.</p>
 <p>We know it works because we run it. Tim McCoy is the fractional CMO of Savvy Bridal and Vow Ready, five stores in Kansas City, St. Louis and Fort Lauderdale.</p></div></div></section>
@@ -915,12 +969,24 @@ def bridal():
 <li><span class="idx" aria-hidden="true">02</span><h3>An agency behind them.</h3><p>Yoodle builds what the plan calls for: brand, websites, ads, content and reporting. No hiring wait.</p></li>
 <li><span class="idx" aria-hidden="true">03</span><h3>An in-house team.</h3><p>Your own people run the day to day: social, events, follow-up, the stores. We hire with you, train them and hand over the playbook.</p></li>
 <li><span class="idx" aria-hidden="true">04</span><h3>Partners, managed.</h3><p>BridalLive, your ad agency, Yelp, TikTok, Meta, Google: your shop runs on platforms, and every one needs setting up, customizing and watching. We manage them all, and the people behind them, so you don't have to.</p></li></ol><p style="margin-top:28px"><a class="btn" href="#talk">See if your shop is a fit</a></p></div></section>
+<section class="blush" aria-labelledby="looks"><div class="wrap"><h2 id="looks">What it looks like.<span class="r">In your shop, on her phone.</span></h2>
+<p class="lede" style="margin-top:24px">This is the work a bride sees before she ever walks in: the website she books from, the posts she saves and the tools that make her appointment easier.</p>
+<div class="showrow"><h3>Websites that book appointments.</h3><p>Built and run for Savvy Bridal and Vow Ready. Pick a page.</p>
+<div class="tabs" role="group" aria-label="Choose a website page to preview">{"".join(f'<button type="button" data-shot="{k}" data-alt="{e(a)}" data-href="{u}" aria-pressed="{"true" if n == 0 else "false"}">{e(t)}</button>' for n, (k, t, u, a) in enumerate(sites))}</div>
+<figure class="showfig"><div class="laptop"><div class="scr"><img id="shot" src="/img/bridal/mock/{sites[0][0]}.webp" alt="{sites[0][3]}" width="1280" height="721" loading="lazy"></div><div class="base" aria-hidden="true"></div></div><figcaption><a id="shotlink" class="go" href="{sites[0][2]}" target="_blank" rel="noopener">Open the live page<span class="vh"> (opens in a new tab)</span></a></figcaption></figure></div>
+<div class="showrow"><h3>Social that sells the dress.</h3><p>Posts and shorts made in the stores, by a team we hired and trained.</p>
+<div class="devs"><figure>{ig("hero-three-brides-960.webp", "Three brides in Savvy Bridal gowns around an arched mirror", "SB", "", "savvybridal", " Three suites, three brides, one Saturday. Book yours for December.", "1,284")}<figcaption>Instagram post</figcaption></figure>
+<figure>{ig("hero-bride-sofa-960.webp", "A bride in a white gown relaxing on a velvet sofa", "VR", "vr", "vowready", " Try it on. Love it. Take it home today. Walk-ins welcome.", "932")}<figcaption>Instagram post</figcaption></figure>
+<figure><div class="phone short"><div class="sc"><span class="lab" aria-hidden="true">Shorts</span><video src="/img/bridal/hiring.mp4" poster="/img/bridal/hiring-poster.webp" controls playsinline preload="none" aria-label="Savvy Bridal St. Louis hiring video, shown as a YouTube Short"></video></div></div><figcaption>YouTube Short: the St. Louis hiring video</figcaption></figure></div></div>
+<div class="showrow"><h3>Tools her stylist uses.</h3><p>Two we built when no software fixed the problem. Shown here as sketches.</p>
+<div class="tools"><figure><div class="phone wire" role="img" aria-label="Sketch of the Timeline on a phone: she enters her wedding date and gets back her gown order deadline, first fitting, final fitting and pickup"><div class="sc" aria-hidden="true"><div class="lb">The Timeline</div><div class="bx">Wedding date<br><b>Oct 9, 2027</b></div><div class="bx"><div class="row"><span>Order gown by</span><b>Jan 2027</b></div><div class="row"><span>First fitting</span><b>Jul 2027</b></div><div class="row"><span>Final fitting</span><b>Sep 2027</b></div><div class="row" style="border:0"><span>Pick up</span><b>Oct 2027</b></div></div><div class="btnw">Book my appointment</div></div></div><figcaption>The Timeline: one date in, every deadline out.</figcaption></figure>
+<figure class="qboard"><div class="laptop" style="margin:0;padding:0"><div class="scr"><div class="sc" role="img" aria-label="Sketch of the Q store screen: the walk-in line on the left with names and wait times, and on the right a phone text telling a bride her stylist is ready"><div aria-hidden="true"><div class="lb">The Q &middot; walk-in line</div><div class="bx" style="margin-top:8px"><div class="row"><span>1. Maria + 3</span><b>now</b></div><div class="row"><span>2. Jess + 1</span><b>10 min</b></div><div class="row"><span>3. Aaliyah + 4</span><b>25 min</b></div><div class="row" style="border:0"><span>4. Kim</span><b>35 min</b></div></div></div><div aria-hidden="true"><div class="lb">Text to her phone</div><div class="bx" style="margin-top:8px">Hi Jess, your stylist is ready. Come on back.</div><div class="btnw" style="margin-top:8px">Join the line</div></div></div></div><div class="base" aria-hidden="true"></div></div><figcaption>The Q at Vow Ready: brides join the line from a kiosk or their phone and get a text when it&rsquo;s their turn.</figcaption></figure></div></div>
+<p style="margin-top:clamp(40px,6vw,72px)"><a class="btn" href="#talk">Want this for your shop?</a></p></div></section>
 <section><div class="wrap"><h2>Your marketing team.<span class="r">Firing on all cylinders.</span></h2><p class="lede" style="margin-top:24px">What your shop looks like once the four parts are in place. The footage is from the three Savvy Bridal boutiques.</p>
 <div class="vids">{"".join(f'<figure><video src="/img/bridal/{k}.mp4" poster="/img/bridal/{k}-poster.webp" muted loop playsinline preload="metadata" aria-label="Inside Savvy Bridal {c}"></video><figcaption>{c}</figcaption></figure>' for k, c in (("kc", "Kansas City"), ("stl", "St. Louis"), ("ftl", "Fort Lauderdale")))}</div>
 <p class="vidbar"><button type="button" class="vidbtn" hidden aria-pressed="false">Pause video</button></p>
 <ol class="rows">{"".join(f'<li><span class="idx" aria-hidden="true">0{i + 1}</span><h3>{e(n)}.</h3><p>{t}</p></li>' for i, (n, t) in enumerate(team))}</ol>
-<div class="made"><figure><video src="/img/bridal/hiring.mp4" poster="/img/bridal/hiring-poster.webp" controls playsinline preload="none" aria-label="Savvy Bridal St. Louis hiring event video"></video><figcaption>The St. Louis hiring video.</figcaption></figure>
-<figure><a class="yt" href="https://www.youtube.com/watch?v=6E99vobWrpY" data-yt="6E99vobWrpY"><span class="ytplay" aria-hidden="true"></span><span class="yttitle">What it&rsquo;s like working at Savvy Bridal</span><span class="small">Watch on YouTube</span></a><figcaption>The culture video, from the Savvy Bridal YouTube channel.</figcaption></figure>
+<div class="made"><figure><a class="yt" href="https://www.youtube.com/watch?v=6E99vobWrpY" data-yt="6E99vobWrpY"><span class="ytplay" aria-hidden="true"></span><span class="yttitle">What it&rsquo;s like working at Savvy Bridal</span><span class="small">Watch on YouTube</span></a><figcaption>The culture video, from the Savvy Bridal YouTube channel.</figcaption></figure>
 <p class="lede">Recruiting is marketing too. The team that sells your gowns also tells the story of working for you.</p><p><a class="go" href="#talk">Tell us about your team.</a></p></div></div></section>
 <figure class="bleed"><img src="/img/bridal/curb-appeal-1600.webp" srcset="/img/bridal/curb-appeal-960.webp 960w, /img/bridal/curb-appeal-1600.webp 1600w" sizes="100vw" alt="A Savvy Bridal storefront with flowers climbing the windows under a blue sky" width="1600" height="1067" loading="lazy"></figure>
 <section class="tight"><div class="wrap"><h2>Your problems.<span class="r">Already solved once.</span></h2><p class="lede" style="margin-top:24px">You will recognize these. Each one came up on the shop floor at Savvy Bridal or Vow Ready, and when no software fixed it, we built the tool.</p>
@@ -936,6 +1002,7 @@ def bridal():
 {form("bridal", BRIDAL_FIELDS, "Send it to Tim", pre="b-", action="/bridal/thanks/", note='<p class="small" style="margin:0">By sending this you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>')}</div></section>
 <section class="tight"><div class="wrap two"><h2>Questions.</h2><div>{faq_block(faq)}</div></div></section>
 <script>(function(){{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var fs=[].slice.call(document.querySelectorAll('figure.bleed'));if(!fs.length)return;fs.forEach(function(f){{f.classList.add('px')}});var t=false;function go(){{t=false;var vh=innerHeight;fs.forEach(function(f){{var r=f.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));f.firstElementChild.style.transform='translate3d(0,'+(-p*r.height*.3).toFixed(1)+'px,0)'}})}}function on(){{if(!t){{t=true;requestAnimationFrame(go)}}}}addEventListener('scroll',on,{{passive:true}});addEventListener('resize',on);go()}})();</script>
+<script>(function(){{var im=document.getElementById('shot'),ln=document.getElementById('shotlink');[].forEach.call(document.querySelectorAll('.tabs button'),function(b,_,all){{b.addEventListener('click',function(){{[].forEach.call(document.querySelectorAll('.tabs button'),function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});im.src='/img/bridal/mock/'+b.dataset.shot+'.webp';im.alt=b.dataset.alt;ln.href=b.dataset.href}})}})}})();</script>
 <script>(function(){{[].forEach.call(document.querySelectorAll('a.yt[data-yt]'),function(a){{a.addEventListener('click',function(ev){{ev.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title='What it is like working at Savvy Bridal';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';a.appendChild(f)}})}});var v=[].slice.call(document.querySelectorAll('.vids video')),b=document.querySelector('.vidbtn');if(!v.length||!b||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var on=true;b.hidden=false;var io=new IntersectionObserver(function(es){{es.forEach(function(x){{x.target._in=x.isIntersecting;if(on&&x.isIntersecting){{var p=x.target.play();if(p&&p.catch)p.catch(function(){{}})}}else x.target.pause()}})}},{{threshold:.25}});v.forEach(function(x){{io.observe(x)}});b.addEventListener('click',function(){{on=!on;b.textContent=on?'Pause video':'Play video';b.setAttribute('aria-pressed',String(!on));v.forEach(function(x){{if(on&&x._in){{var p=x.play();if(p&&p.catch)p.catch(function(){{}})}}else x.pause()}})}})}})();</script>
 {closer(text="Own a bridal shop? Tell us where marketing is stuck. We&rsquo;d love to help.", button=("#talk", "Talk about your shop"))}'''
     its = [("/", "Home"), ("", "Bridal")]
