@@ -285,7 +285,7 @@ details.cap p{margin:0 0 20px;max-width:60ch;opacity:.86}
 .ig .cap{padding:4px 12px 12px;margin:0}
 .ig .cap b{margin-right:4px}
 .short video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.short .ysh,.short iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}.short .ysh img{width:100%;height:100%;object-fit:cover}.short .ysh .ytplay{left:50%;top:50%;margin:-28px 0 0 -28px}
+.short .ysh,.short iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}.short .ysh img{width:100%;height:100%;object-fit:cover}.short .ysh .ytplay{left:50%;top:50%;margin:-28px 0 0 -28px}.short .sc:has(iframe) .lab{display:none}
 .short .ov{position:absolute;left:0;right:0;bottom:0;padding:60px 14px 16px;background:linear-gradient(transparent,#000c);color:#fff;z-index:2}
 .short .lab{position:absolute;top:34px;left:14px;z-index:2;color:#fff;font-weight:700;letter-spacing:.02em}
 .short .side{position:absolute;right:10px;bottom:90px;z-index:2;display:grid;gap:14px;color:#fff;text-align:center;font-size:.85em}
