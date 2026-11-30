@@ -986,7 +986,7 @@ def bridal():
 <ol class="rows">{"".join(f'<li><span class="idx" aria-hidden="true">0{i + 1}</span><h3>{e(n)}.</h3><p>{e(t)}</p></li>' for i, (n, t) in enumerate(ceo))}</ol><p style="margin-top:28px"><a class="go" href="#talk">Ask how this works for your shop.</a></p></div></section>
 <section class="tight"><div class="wrap"><h2>How it starts.</h2><ol class="rows">{"".join(f'<li><span class="idx" aria-hidden="true">0{i + 1}</span><h3>{e(n)}.</h3><p>{e(t)}</p></li>' for i, (n, t) in enumerate(start))}</ol></div></section>
 <section class="tight" id="talk" aria-labelledby="talkh" style="scroll-margin-top:90px"><div class="wrap herogrid" style="align-items:start"><div><p class="eyebrow">For bridal shop owners</p><h2 id="talkh">Talk about your shop.<span class="r">Fifteen minutes to see if it fits.</span></h2>
-<p class="lede" style="margin-top:20px">Tell us where marketing is stuck. Tim McCoy, co-founder of Savvy Bridal and Vow Ready, reads every one and replies within one business day.</p>
+<p class="lede" style="margin-top:20px">Tell us where marketing is stuck. Tim McCoy, CMO of Savvy Bridal and Vow Ready, reads every one and replies within one business day.</p>
 <p>Prefer to pick a time now? {book("Book 30 minutes", "go")}</p></div>
 {form("bridal", BRIDAL_FIELDS, "Send it to Tim", pre="b-", action="/bridal/thanks/", note='<p class="small" style="margin:0">By sending this you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>')}</div></section>
 <section class="tight"><div class="wrap two"><h2>Questions.</h2><div>{faq_block(faq)}</div></div></section>
