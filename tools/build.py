@@ -881,13 +881,13 @@ def bridal():
               ("Your stylist meets her cold", "The first stretch of every appointment goes to finding out what she likes, while the clock runs.", "We worked out where those minutes go, built a way to get them back, and trained every stylist to use it. Her stylist now knows her taste before she walks through the door."),
               ("You hear about a competitor's sale from a bride", "By then the week is gone. Other shops change their offers and their ads without telling you.", "We uncovered the blind spot, built the fix, and put it in front of the leadership team every week. Nothing in the market moves unnoticed."),
               ("Your best seller can't train everyone", "Great selling lives in a few heads, and it leaves when they do.", "We captured what the top sellers do, built it into a program, tested it with new hires and rolled it out to every store. New stylists now learn the Savvy Bridal way from their first shift.")]
-    nums = [("Revenue", "+35%"), ("Gown orders", "+35%"), ("Ad spend", "+7%"), ("Ad spend per gown order", "&minus;21%")]
+    nums = [("Revenue", "+35%"), ("Ad spend", "+7%"), ("Ad spend per gown order", "&minus;21%")]
     team = [("Creative direction", "Your campaigns start with one idea and one voice, so every post, ad and email sounds like your shop. At Savvy Bridal and Vow Ready, nothing ships that blurs the two brands."),
             ("A production team", "We hire and train your in-house crew, then build the system that moves work from idea to post without you chasing it. At Savvy Bridal, a brand manager, a marketing coordinator and a brand assistant shoot in the stores and publish every day."),
             ("Launches", "A new store, a new line or a trunk show opens with the site, the listings, the ads and the content ready on day one. Vow Ready St. Louis opened November 2, 2026 and booked 40 new brides in its first three weeks."),
             ("Leadership", "Your CMO answers to you and sits down with your store managers every quarter, so the floor and the marketing team work from one plan.")]
     start = [("A conversation", "Tell us where marketing is stuck. We will tell you whether we can help, and every shop is considered on its own."),
-             ("The first 90 days", "We learn your numbers, set the plan and the budget, and install the system in your shop."),
+             ("The first 90 days", "We learn your numbers, set the plan and the budget, and get your ads, website, social and follow-up working together."),
              ("The handover", "The rest of the six months trains your team to run it. The goal is a shop that no longer needs us.")]
     ceo = [("Positioning", "Who you are to your market, in one line. For Imene McCoy, the founder of Savvy Bridal, it became Higher Standards: good enough was never the plan."),
            ("Brand design", "A name, a look, channel art and a thumbnail style you can pick out of a feed."),
@@ -895,11 +895,11 @@ def bridal():
            ("Creative direction and production", "You talk, we do the rest. Unscripted conversations shot in the stores, then edited into a full episode and a set of shorts."),
            ("Posting", "Each episode goes out on YouTube, as a Substack post, and as cuts for LinkedIn and Meta. One recording, four places."),
            ("Metrics analysis", "We read what gets watched and what gets skipped, and next week's plan follows it.")]
-    faq = [("Do you work with shops other than Savvy Bridal and Vow Ready?", "Yes. The system was built with them so it could be installed in your shop."),
+    faq = [("Do you work with shops other than Savvy Bridal and Vow Ready?", "Yes. Everything we built for them was made to work in any bridal shop, including yours."),
            ("What does a fractional CMO do for a bridal shop?", "Leads marketing as a member of your team: sets the plan, manages the budget, the agency work and your outside partners, and builds and trains your in-house team so the shop is not dependent on outside help."),
-           ("What results has the model produced?", "From January to September 2026, against the same months of 2025, revenue at the three Savvy Bridal stores rose 35% and gown orders rose 35%, while ad spend rose 7%."),
+           ("What results have you produced?", "From January to September 2026, against the same months of 2025, revenue at the three Savvy Bridal stores rose 35% while ad spend rose 7%."),
            ("Will you work with a shop in my city?", "Let's have a conversation. Every prospective client is evaluated individually."),
-           ("How long is an engagement?", "Six months. The first 90 days install the system. The rest trains your team to run it.")]
+           ("How long is an engagement?", "Six months. In the first 90 days we set up everything your marketing runs on: the plan, the budget, the tools and the people. In the next three, we train your team to run it without us.")]
     body = f'''<section class="hero"><div class="wrap"><p class="tag">Bridal</p><h1>Bridal marketing.<span class="r">Proven in five stores.</span></h1>
 <div class="herogrid"><p class="lede" style="margin:0">You opened a bridal shop to dress brides, not to run a marketing department. We bring the marketing leader, the agency and the tools, and we build your team. It is the model behind the five Savvy Bridal and Vow Ready stores.</p>
 <p style="margin:0"><a class="btn" href="#talk">Talk about your shop</a></p></div></div></section>
