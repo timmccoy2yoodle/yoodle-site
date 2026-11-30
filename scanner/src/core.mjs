@@ -114,6 +114,24 @@ async function kick(req, id) {
   await fetch(new URL("/scan-run", req.url), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, key: cfg().INTERNAL_KEY, base: base(req) }) })
 }
 
+export async function bridalLead(d) {
+  const c = cfg(), v = (k) => String(d[k] ?? "").replace(/\s+/g, " ").trim().slice(0, 600)
+  if (d["trap-7q"]) return { ok: "ignored" }
+  const email = v("email").toLowerCase(), name = v("name"), first = name.split(" ")[0] || "there", shop = v("shop") || "your shop"
+  const help = [].concat(d["help[]"] ?? d.help ?? []).map(String).join(", ")
+  const lines = [["Name", name], ["Email", email], ["Phone", v("phone")], ["Shop", v("shop")], ["Website", v("website")], ["City", v("city")],
+    ["Locations", v("locations")], ["Annual sales", v("revenue")], ["Wants help with", help], ["Deciding by", v("timeline")], ["Where marketing is stuck", v("message")]]
+    .filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`).join("\n")
+  const out = { tim: await mail(c.NOTIFY, `Bridal lead: ${shop}${v("city") ? ", " + v("city") : ""}`, `A bridal shop owner filled in the form on yoodle.com/bridal/.\n\n${lines}\n\nReply to them at ${email}. They were sent a thank-you email.`).catch((e) => "failed: " + e.message) }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ...out, thanks: "no valid email" }
+  const key = "bridal/" + new Date().toISOString().slice(0, 10) + "/" + sha(email), n = ((await db.get(key)) || 0) + 1
+  await db.set(key, n)
+  if (n > 2) return { ...out, thanks: "skipped, already thanked today" }
+  out.thanks = await mail(email, `Thanks, ${first}. We have your note about ${shop}.`,
+    `Hi ${first},\n\nThanks for telling us about ${shop}. Tim McCoy reads every one of these himself, and you'll hear back within one business day.\n\nIf you'd rather pick a time now, book 30 minutes here:\n${c.BOOK}\n\nIf you have them handy, bring three numbers to the call: appointments booked last month, how many showed up, and how many bought. That's usually where the conversation starts.\n\nTalk soon,\nTim McCoy\nYoodle\nhttps://yoodle.com/bridal/`).catch((e) => "failed: " + e.message)
+  return out
+}
+
 export async function handle(req, context = {}) {
   const c = cfg(), BASE = base(req), u = new URL(req.url), parts = u.pathname.split("/").filter(Boolean), key = u.searchParams.get("key")
   if (u.pathname === "/health") return text("ok")
@@ -138,6 +156,14 @@ export async function handle(req, context = {}) {
     const out = await accept(d, raw.ip || d.ip || "")
     if (out.job && !out.existing) await kick(req, out.job.id)
     return json(out.job ? { queued: out.job.id } : { message: out.msg }, out.job || out.held ? 202 : out.code)
+  }
+
+  // Bridal shop form on yoodle.com/bridal/: Netlify sends each submission here (outgoing webhook on the "bridal" form).
+  // Thanks the shop owner by email and sends Tim the lead. The token keeps anyone else from using this to send mail.
+  if (req.method === "POST" && u.pathname === "/hooks/bridal-lead") {
+    if (!same(u.searchParams.get("token"), env("BRIDAL_HOOK_TOKEN"))) return text("forbidden", 403)
+    const raw = JSON.parse(await req.text()), d = raw.data || raw
+    return json(await bridalLead(d), 200)
   }
 
   if (parts[0] === "r" && parts[1]) {
