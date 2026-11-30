@@ -264,7 +264,7 @@ details.cap p{margin:0 0 20px;max-width:60ch;opacity:.86}
 .laptop .base{height:clamp(8px,1.4vw,16px);background:#c9c5bb;border-radius:0 0 14px 14px;margin:0 -5.5%}
 .vids figcaption,.made figcaption{font-size:.9rem;color:var(--mute);margin-top:8px}
 /* Bridal page: devices and the blush band (Tim, Nov 30 2026: look like what a shop owner needs, balanced with Yoodle) */
-.blush{background:#F3E6E1}
+.blush{background:#F3E6E1;overflow-x:clip}
 .bhero{padding-top:clamp(120px,14vw,170px);padding-bottom:clamp(48px,7vw,96px)}
 .bhero h1{font-size:clamp(2.8rem,5.6vw,5.6rem)}
 .bhero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
