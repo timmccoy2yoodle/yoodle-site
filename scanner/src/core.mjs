@@ -117,7 +117,7 @@ async function kick(req, id) {
 export async function bridalLead(d) {
   const c = cfg(), v = (k) => String(d[k] ?? "").replace(/\s+/g, " ").trim().slice(0, 600)
   if (d["trap-7q"]) return { ok: "ignored" }
-  const email = v("email").toLowerCase(), name = v("name"), first = name.split(" ")[0] || "there", shop = v("shop") || "your shop"
+  const email = v("email").toLowerCase(), name = v("name"), first = name.split(" ")[0] || "there", shop = v("shop") || (v("website").replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0]) || "your shop"
   const help = [].concat(d["help[]"] ?? d.help ?? []).map(String).join(", ")
   const lines = [["Name", name], ["Email", email], ["Phone", v("phone")], ["Shop", v("shop")], ["Website", v("website")], ["City", v("city")],
     ["Locations", v("locations")], ["Annual sales", v("revenue")], ["Wants help with", help], ["Deciding by", v("timeline")], ["Where marketing is stuck", v("message")]]

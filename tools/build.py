@@ -911,12 +911,12 @@ def experience():
          "Fractional CMO and marketing director services from Yoodle. A senior leader and a full team inside your organization on a six-month contract.", body, [crumb_schema(its), faq_schema(faq)])
 
 BRIDAL_FIELDS = [("name", "Your name", "text", True, "name"), ("email", "Email", "email", True, "email"), ("phone", "Phone", "tel", False, "tel"),
-    ("shop", "Shop name", "text", True, "organization"), ("city", "City and state", "text", True, "address-level2"), ("website", "Shop website", "text", False, "url"),
+    ("website", "Shop website", "text", True, "url"), ("city", "City and state", "text", True, "address-level2"),
     ("locations", "How many locations?", ("select", ["1", "2", "3 or more", "Opening soon"]), False, ""),
     ("revenue", "Annual sales", ("select", ["Under $250K", "$250K to $500K", "$500K to $1M", "$1M to $3M", "$3M+", "Prefer not to say"]), False, ""),
-    ("help", "Where do you want help?", ("checks", ["More appointments", "More brides who buy", "Ads and social", "Website", "Hiring and training", "All of it"]), False, ""),
+    ("help", "Where do you want help?", ("checks", ["More appointments", "Ads", "Social", "SEO", "AI/Superintelligence", "Website", "Hiring and training", "All of it"]), False, ""),
     ("timeline", "When are you looking to make a decision by?", ("select", ["ASAP", "2 weeks", "1 to 2 months", "Just looking"]), False, ""),
-    ("message", "Where is marketing stuck?", "textarea", False, "")]
+    ("message", "Where is your marketing stuck?", "textarea", False, "")]
 
 def bridal():
     solved = [("Your walk-ins have nowhere to wait", "Nobody wants to spend a Saturday standing in a bridal shop waiting for a turn, and a bride who leaves may not come back.", "At Vow Ready we built the Q. She joins the line from a kiosk or her phone, goes for coffee, and gets a text when her stylist is ready. The store sees the whole line on one screen."),
@@ -933,7 +933,7 @@ def bridal():
             ("Leadership", "Your CMO answers to you and sits down with your store managers every quarter, so the floor and the marketing team work from one plan.")]
     start = [("A conversation", "Tell us where marketing is stuck. We will tell you whether we can help, and every shop is considered on its own."),
              ("The first 90 days", "We learn your numbers, set the plan and the budget, and get your ads, website, social and follow-up working together."),
-             ("The handover", "The rest of the six months trains your team to run it. The goal is a shop that no longer needs us.")]
+             ("The handover", "When you're ready, we train your team to run it. The goal is a shop that no longer needs us.")]
     ceo = [("Positioning", "Who you are to your market, in one line. For Imene McCoy, the founder of Savvy Bridal, it became Higher Standards: good enough was never the plan."),
            ("Brand design", "A name, a look, channel art and a thumbnail style you can pick out of a feed."),
            ("Content planning", "A weekly queue of topics drawn from your own stories. Hers are hiring, mistakes, and growing to five stores."),
@@ -944,7 +944,7 @@ def bridal():
            ("What does a fractional CMO do for a bridal shop?", "Leads marketing as a member of your team: sets the plan, manages the budget, the agency work and your outside partners, and builds and trains your in-house team so the shop is not dependent on outside help."),
            ("What results have you produced?", "From January to September 2026, against the same months of 2025, revenue at the three Savvy Bridal stores rose 35% while ad spend rose 7%."),
            ("Will you work with a shop in my city?", "Let's have a conversation. Every prospective client is evaluated individually."),
-           ("How long is an engagement?", "Six months. In the first 90 days we set up everything your marketing runs on: the plan, the budget, the tools and the people. In the next three, we train your team to run it without us.")]
+           ("How long is an engagement?", "We're flexible. No one size fits every shop, so we build an approach that works for yours, whether that's a few months of setup or a longer stretch running it with you.")]
     sites = [("savvy-home", "Savvy Bridal home page", "https://savvybridalboutique.com/", "The Savvy Bridal home page: a bride in a strapless lace gown beside the headline Finding the One Should Feel Effortless, with Book Your Appointment and What to Expect buttons"),
              ("savvy-ftl", "Savvy Bridal Fort Lauderdale", "https://savvybridalboutique.com/fort-lauderdale/", "The Savvy Bridal Fort Lauderdale page: the store team photo, a Book Fort Lauderdale button and a 5.0 rating from 400+ Google reviews"),
              ("savvy-book", "Savvy Bridal booking", "https://savvybridalboutique.com/book/", "The Savvy Bridal booking page: Choose Your Savvy Bridal Boutique, with a photo of a private suite for each of the three stores"),
