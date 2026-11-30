@@ -868,7 +868,7 @@ def experience():
 BRIDAL_FIELDS = [("name", "Your name", "text", True, "name"), ("email", "Email", "email", True, "email"), ("phone", "Phone", "tel", False, "tel"),
     ("shop", "Shop name", "text", True, "organization"), ("city", "City and state", "text", True, "address-level2"), ("website", "Shop website", "text", False, "url"),
     ("locations", "How many locations?", ("select", ["1", "2", "3 or more", "Opening soon"]), False, ""),
-    ("revenue", "Annual sales", ("select", ["Under $500,000", "$500,000 to $1 million", "$1 million to $3 million", "More than $3 million", "Prefer not to say"]), False, ""),
+    ("revenue", "Annual sales", ("select", ["Under $250K", "$250K to $500K", "$500K to $1M", "$1M to $3M", "$3M+", "Prefer not to say"]), False, ""),
     ("help", "Where do you want help?", ("checks", ["More appointments", "More brides who buy", "Ads and social", "Website", "Hiring and training", "All of it"]), False, ""),
     ("timeline", "When are you looking to make a decision by?", ("select", ["ASAP", "2 weeks", "1 to 2 months", "Just looking"]), False, ""),
     ("message", "Where is marketing stuck?", "textarea", False, "")]
