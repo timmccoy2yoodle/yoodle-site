@@ -163,10 +163,10 @@ SERVICES = {
          "We are platform agnostic. Our live work runs on WordPress, Drupal, Modern Campus CMS and plain static HTML. We will tell you plainly when your platform is the problem and when it is not."],
    items=[("Strategy and information architecture", "Audience paths, navigation and content models based on what visitors come to do."),
           ("Design and development", "Fast, lean builds with no page-builder bloat, on your CMS or ours."),
-          ("Accessibility", "WCAG 2.1 AA audits, fixes in the site's own code, retests and conformance reports."),
+          ("Accessibility", "WCAG 2.1 AA and Section 508 audits, fixes in the site's own code, retests and conformance reports."),
           ("Support and hosting", "Updates, monitoring and a person who answers when something breaks.")],
    faq=[("Which platforms does Yoodle build on?", "WordPress, Drupal, Modern Campus CMS (OmniUpdate) and static sites. We work on the platform you already have, and recommend a change only when it will save you money or risk."),
-        ("Do you make websites ADA compliant?", "Yes. We audit against WCAG 2.1 Level AA, fix the issues in the site's own code and content, retest, and deliver a conformance report. We do not use overlays or widgets."),
+        ("Do you make websites ADA compliant?", "Yes. We audit against WCAG 2.1 Level AA and Section 508, fix the issues in the site's own code and content, retest, and deliver a conformance report. We do not use overlays or widgets."),
         ("Can you work under a prime contractor?", "Yes. We regularly deliver design, development and accessibility work as a teaming partner or subcontractor.")]),
  "growth": dict(name="Growth", verdict="Attention, turned into momentum.", title="SEO, AI Search Optimization and Paid Media",
    desc="SEO, AI search visibility, paid media and analytics from Yoodle. One system across paid, organic and content, measured against the number you report.",
@@ -188,7 +188,7 @@ SERVICES = {
           ("Editorial", "Articles, features and newsletters with a point of view and a schedule."),
           ("Social media", "Short-form video, graphics and captions made for each platform, not resized for it."),
           ("Podcasts", "Format, recording, editing, artwork and distribution."),
-          ("Video and photography", "Program, recruitment and brand stories, cut for the website and for social."),
+          ("Video and digital storytelling", "Program, recruitment and brand stories told in video, photography and multimedia, cut for the website and for social."),
           ("Learning content", "Courses, training modules and LMS content people can finish and use."),
           ("Content systems", "Calendars, templates and review steps so a person signs off on everything that ships.")],
    faq=[("Does Yoodle produce podcasts for clients?", "Yes. We handle format development, recording, editing, artwork and distribution, and can train your team to run the show."),
@@ -230,9 +230,9 @@ for _slug, _stats in {
 # ---- What each service covers, in the words buyers and search engines use
 for _k, _kw in {
     "brand": "Brand strategy, market research, positioning and messaging, naming, logo development, graphic design, visual identity, brand standards, rebrands and storytelling.",
-    "technology": "Website design and development, UX and wireframes, WordPress, Drupal and Modern Campus, ADA and WCAG 2.1 AA compliance, accessibility audits, content migration, web apps, dashboards, hosting and support.",
+    "technology": "Website design and development, UX and wireframes, WordPress, Drupal and Modern Campus, ADA, Section 508 and WCAG 2.1 AA compliance, accessibility audits, content migration, web apps, dashboards, hosting and support.",
     "growth": "SEO, AI search optimization (AEO and GEO), local SEO, Google Ads and paid social, enrollment and lead generation campaigns, email marketing, analytics and reporting, conversion optimization and fractional CMO leadership.",
-    "content": "Content strategy, copywriting, podcast production, video production, photography, social media content, blogs and email newsletters.",
+    "content": "Content strategy, copywriting, digital storytelling, podcast production, video and multimedia production, photography, social media content, blogs and email newsletters.",
 }.items(): SERVICES[_k]["kw"] = _kw
 
 # ---- Three practices, each with named capabilities and a plain definition. Names, taglines and sub-lines are Tim's (Nov 25 2026)
@@ -253,7 +253,7 @@ PILLARS = [
   ('Content Experience Design', 'The whole journey mapped across site, search, email and people, so each step leads to the next.'),
   ('UX Strategy & Information Architecture', 'Sitemaps, user journeys and navigation that match how people actually look for things.'),
   ('Web Design & Development', 'Designed and built by hand on the platform that suits you, or the one you already own.'),
-  ('Accessibility & User Testing', 'WCAG 2.1 AA audits, fixes and certification, plus card sorts, tree tests and sessions with real users.'),
+  ('Accessibility & User Testing', 'WCAG 2.1 AA and Section 508 audits, fixes and certification, plus card sorts, tree tests and sessions with real users.'),
   ('Custom Applications & Dashboards', 'Internal tools, portals and reporting built for the way your organization really works.'),
   ('Learning Platforms', 'Course sites and training systems for students, staff and customers.'),
   ('Online Stores & Checkout', 'Stores and checkout flows that make buying simple.'),
@@ -288,8 +288,8 @@ ENG = {
  "crowder-college": ("2023 to 2026", "Discovery with stakeholder and user interviews and an online survey, a new sitemap and navigation, wireframes and two creative concepts, six page templates coded to Section 508 and tested for ADA compliance, a WordPress build, migration of the top 100 pages, analytics, SEO guidance, editor training with a written manual, launch and post-launch support."),
  "swift-education-center": ("2022 to present", "Yoodle rebuilt and redesigned the SWIFT Education Center website for the University of Kansas in 2022. More work followed in 2023, and a WCAG 2.1 AA accessibility audit and certification in 2026."),
  "missouri-kinship-navigator": ("2024", "A website build for the University of Missouri, followed by hosting and maintenance."),
- "kansas-judicial-branch": ("2018", "Website design and build for the Office of Judicial Administration."),
- "multistate-tax-commission": ("2021 to present", "Yoodle moved the commission's website from Kentico to WordPress and brought it live in 2023, then kept it running with maintenance and support from 2023 to 2025. A website refresh followed in 2026."),
+ "kansas-judicial-branch": ("2018 to 2022", "A statewide courts website for the Kansas Supreme Court's Office of Judicial Administration: design, a content management system, hosting and support. A searchable directory of virtual courts followed in 2020."),
+ "multistate-tax-commission": ("More than 10 years", "A client for more than a decade. Yoodle moved the commission's website from Kentico to WordPress and brought it live in 2023, then kept it running with maintenance and support from 2023 to 2025. A website refresh followed in 2026."),
  "kc-streetcar": ("", "A website redesign, followed by ongoing maintenance."),
  "marc-head-start": ("2019", "A website design and build for the Mid-America Regional Council's Head Start program."),
  "variety-socal": ("2019", "A website and marketing engagement: design, build and the marketing to launch it."),

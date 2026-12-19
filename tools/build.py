@@ -519,7 +519,7 @@ def footer():
 <div><p><strong style="color:#fff;font-size:1.3rem">yoodle.<sup class="reg">&reg;</sup></strong></p><p>The content experience agency. Brand, technology and marketing for ambitious organizations.</p><p>Built on experience. Made for what&rsquo;s next.</p><p>Kansas City, Missouri</p></div>
 <div><h2>Work</h2><ul><li><a href="/work/#higher-ed">Higher education</a></li><li><a href="/work/#government">Government</a></li><li><a href="/work/#nonprofit">Nonprofit</a></li><li><a href="/work/#business">Small business</a></li><li><a href="/work/#content">Podcasts</a></li></ul></div>
 <div><h2>Services</h2><ul><li><a href="/services/brand/">Brand</a></li><li><a href="/services/technology/">Technology</a></li><li><a href="/services/#marketing">Marketing</a></li><li><a href="/experience/">Fractional CMO</a></li><li><a href="/accessibility/">ADA compliance</a></li><li><a href="/bridal/">Bridal</a></li></ul></div>
-<div><h2>Yoodle</h2><ul><li><a href="/content/">Content</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="https://www.linkedin.com/company/yoodle">LinkedIn</a></li></ul></div>
+<div><h2>Yoodle</h2><ul><li><a href="/content/">Content</a></li><li><a href="/government/">Government teaming</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="https://www.linkedin.com/company/yoodle">LinkedIn</a></li></ul></div>
 </div><p style="margin-top:32px">&copy; {date.today().year} Yoodle LLC. Yoodle&reg; is a registered trademark.</p></div></footer>'''
 
 PICK = '''<aside class="pick" aria-label="Accent color options, test build only"><span>Accent:</span><button type="button" aria-pressed="true" data-a="#2c2a6f" data-t="#2c2a6f" data-l="#b9b6f5"><i style="background:#2c2a6f"></i>Deep purple</button><button type="button" aria-pressed="false" data-a="#783a92" data-t="#783a92" data-l="#d9b3ea"><i style="background:#783a92"></i>Plum</button><button type="button" aria-pressed="false" data-a="#953c92" data-t="#953c92" data-l="#e8b0e5"><i style="background:#953c92"></i>Magenta</button><button type="button" aria-pressed="false" data-a="#c23c7c" data-t="#c03b7b" data-l="#f4aecd"><i style="background:#c23c7c"></i>Berry</button><button type="button" aria-pressed="false" data-a="#d5466d" data-t="#cc2e59" data-l="#f8b1c2"><i style="background:#d5466d"></i>Rose</button></aside>'''
@@ -667,7 +667,7 @@ def crumb_schema(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, **({"item": DOMAIN + h} if h else {})} for i, (h, t) in enumerate(items)]}
 
 def faq_block(faq):
-    return "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
+    return "".join(f"<details><summary><span>{e(q)}</span></summary><p>{e(a)}</p></details>" for q, a in faq)  # span keeps the question as one flex item when it holds the registered mark
 
 def faq_schema(faq):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
@@ -864,7 +864,7 @@ def services():
 <li><span class="idx" aria-hidden="true">03</span><h3>Launch it.</h3><p>Tested for accessibility, speed and accuracy before it goes out under your name.</p></li>
 <li><span class="idx" aria-hidden="true">04</span><h3>Hand it over, or run it.</h3><p>We train your team to own it, or we keep running it. Your choice.</p></li></ol></div></section>
 <section class="tight"><div class="wrap two"><h2>Partner with us.</h2><div><p class="lede">Prime contractors and agencies bring Yoodle in for the brand, web, accessibility and content parts of larger public-sector contracts.</p>
-<p>We work to your process, your schedule and your reporting.</p><p><a class="go" href="/contact/">Talk about teaming.</a></p></div></div></section>
+<p>We work to your process, your schedule and your reporting.</p><p><a class="go" href="/government/">See our government capabilities.</a> &nbsp; <a class="go" href="/contact/">Talk about teaming.</a></p></div></div></section>
 <section class="tight"><div class="wrap two"><h2>Questions.</h2><div>{faq_block(faq)}</div></div></section>
 {closer()}'''
     items = [("/", "Home"), ("", "Services")]
@@ -1045,6 +1045,7 @@ def accessibility():
            ("Does the ADA web rule apply to colleges and universities?", "Public colleges and universities are covered by ADA Title II and the WCAG 2.1 AA rule. Private institutions fall under ADA Title III and, if they take federal funds, Section 504."),
            ("Can an automated scan make my website compliant?", "No. A scan finds a large share of issues, but not all. Conformance needs manual testing too. Our fix includes the manual checks and a retest."),
            ("Do you use an accessibility overlay or plugin widget?", "No. We fix the site's own code, templates and content."),
+           ("Do you test against Section 508?", "Yes. Section 508 covers federal agencies and the technology they buy, and its web standard is WCAG 2.0 Level AA. Our WCAG 2.1 AA audit covers those criteria, and we can deliver an Accessibility Conformance Report in the Section 508 format."),
            ("Which platforms do you work with?", "Any. WordPress, Drupal, Modern Campus, static HTML and hosted builders all go through the same steps."),
            ("What does it cost?", "The scan and the report are free. The cost of fixing a site depends on its size, its platform and what the report finds. Book 30 minutes and we walk you through an estimate and a remediation plan for your site."),
            ("Is the report a certification of ADA compliance?", "No. The report is an automated test of a sample of your pages. It is general information, not legal advice and not a certification. A conformance report comes after the fixes, the manual checks and a retest.")]
@@ -1096,6 +1097,42 @@ def contact():
     page("/404.html", "Page Not Found | Yoodle", "That page is not here. Find Yoodle's work, services and contact details.",
          '<section class="hero"><div class="wrap"><h1>Page not found.</h1><p class="lede" style="margin-top:32px">That page moved or never existed.</p><p><a class="go" href="/work/">See the work.</a> <a class="go" href="/">Go home.</a></p></div></section>', h_nopop=True, index=False)
 
+def government():
+    # Dec 18 2026: government and teaming page, for prime contractors and public buyers. No contract values or contract numbers on the site.
+    bring = [("Digital communications and storytelling", "Web, video, content and campaign work, scoped and staffed as its own part of a larger contract."),
+             ("Websites and applications", "Strategy, design and development on the platform the agency already owns, with hosting and support after launch."),
+             ("Accessibility and Section 508", "WCAG 2.1 AA and Section 508 audits, fixes in the code, a retest and a conformance report, for sites we build and sites other teams build."),
+             ("State and higher-education reach", "Years of work inside state agencies, courts and public colleges. Where we hold the relationship, we can lead the pursuit.")]
+    past = [("Kansas Supreme Court", "Office of Judicial Administration. A statewide courts website: design, content management system, hosting and support, 2018 to 2022.", "/work/kansas-judicial-branch/"),
+            ("Florida Department of State", "Maintenance and support of FLRules.org, the state&rsquo;s administrative rules site, under a multi-year state contract.", ""),
+            ("Multistate Tax Commission", "Website, hosting and support for more than 10 years, with a full site refresh under way.", "/work/multistate-tax-commission/"),
+            ("University of Kansas", "SWIFT Education Center. Website support since 2022 and a WCAG 2.1 AA audit, fix, retest and certification in 2026.", "/work/swift-education-center/"),
+            ("University of Central Missouri", "Responsive web design, development and content management system integration.", ""),
+            ("KC Streetcar", "A website redesign, followed by ongoing maintenance.", "/work/kc-streetcar/")]
+    data = [("Legal name", "Yoodle LLC, a Missouri company"), ("Founded", "2007"), ("Ownership", "Minority-owned small business"),
+            ("Insurance", "Insured. Certificates on request."),
+            ("NAICS codes", "541511, 541430, 541613, 541810, 512110"), ("Based in", "Kansas City, Missouri"), ("Trademark", "Yoodle&reg; is a registered trademark"), ("Contact", '<a href="/contact/">Tim McCoy, President</a>')]
+    faq = [("Does Yoodle work as a subcontractor?", "Yes. Prime contractors bring Yoodle in for the brand, web, accessibility and content parts of larger public-sector contracts. We work to the prime's process, schedule and reporting."),
+           ("Is Yoodle a small business?", "Yes. Yoodle LLC is a minority-owned small business founded in 2007 and based in Kansas City, Missouri."),
+           ("Does Yoodle test for Section 508?", "Yes. We audit against WCAG 2.1 Level AA and Section 508, fix what fails, retest, and deliver an Accessibility Conformance Report."),
+           ("Which public clients has Yoodle served?", "State agencies and courts, intergovernmental commissions, transit and port authorities, and public colleges and universities in ten states.")]
+    body = f'''<section class="hero"><div class="wrap"><p class="tag">Government</p><h1>Public work.<span class="r">Delivered.</span></h1>
+<div class="herogrid"><p class="lede" style="margin:0">Yoodle works for state agencies, courts, commissions and public colleges, as the lead or as a teaming partner to a prime contractor.</p>
+<p style="margin:0"><a class="btn" href="/docs/yoodle-capabilities-statement.pdf">Capabilities statement (PDF)</a> &nbsp; <a class="go" href="/contact/">Talk about teaming.</a></p></div></div></section>
+<section class="tight"><div class="wrap two"><h2>Team with us.</h2><div><p class="lede">Digital communications is often asked for inside a larger contract and rarely scoped. We make it a priced, staffed part of your bid.</p>
+<p>Prime contractors bring us in for brand, web, accessibility and digital storytelling. We work to your process, your schedule and your reporting, and a senior person answers for everything we ship.</p></div></div></section>
+<section class="dark"><div class="wrap"><h2>What we bring to a team.</h2><ol class="rows">{"".join(f'<li><span class="idx" aria-hidden="true">0{i+1}</span><h3>{a}.</h3><p>{c}</p></li>' for i, (a, c) in enumerate(bring))}</ol></div></section>
+<section><div class="wrap"><h2>Past performance.</h2><div class="cols">{"".join(f'<div class="col"><h3>{a}.</h3><p>{c}</p>' + (f'<a class="go" href="{u}">See the project.</a>' if u else "") + "</div>" for a, c, u in past)}</div>
+<p style="margin-top:36px"><a class="go" href="/work/#government">See all government work.</a></p></div></section>
+<section class="tight"><div class="wrap"><h2>Company data.</h2><dl class="facts" style="margin-top:clamp(24px,4vw,48px)">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in data)}</dl></div></section>
+<section class="tight"><div class="wrap two"><h2>Questions.</h2><div>{faq_block(faq)}</div></div></section>
+{closer(text="Building a team for a public contract? Bring the challenge. We&rsquo;ll bring the experience, the curiosity, and the people to make it happen.", button=("/contact/", "Talk about teaming"))}'''
+    its = [("/", "Home"), ("", "Government")]
+    page("/government/", "Government Contracting and Teaming Partner | Yoodle",
+         "Yoodle is a minority-owned small business delivering web, accessibility, brand and digital storytelling work for public agencies, as lead or teaming partner.", body,
+         [crumb_schema(its), faq_schema(faq)])
+
+
 def assets():
     os.makedirs(os.path.join(OUT, "css"), exist_ok=True); os.makedirs(os.path.join(OUT, "js"), exist_ok=True); os.makedirs(os.path.join(OUT, "fonts"), exist_ok=True)
     css = CSS.replace('url("/fonts/', 'url("../fonts/') if PREVIEW else CSS
@@ -1105,13 +1142,14 @@ def assets():
     shutil.copy(f"{nm}/inter/files/inter-latin-wght-normal.woff2", os.path.join(OUT, "fonts/inter.woff2"))
     shutil.copy(f"{nm}/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2", os.path.join(OUT, "fonts/bricolage-grotesque.woff2"))
     if os.path.isdir(os.path.join(ROOT, "assets/img")): shutil.copytree(os.path.join(ROOT, "assets/img"), os.path.join(OUT, "img"), dirs_exist_ok=True)
+    if os.path.isdir(os.path.join(ROOT, "assets/docs")): shutil.copytree(os.path.join(ROOT, "assets/docs"), os.path.join(OUT, "docs"), dirs_exist_ok=True)
     if PREVIEW: return
     for f in ("yoodle-review.js", "yoodle-review-form.html", "yoodle-resolved.json"): shutil.copy(os.path.join(ROOT, "tools/review", f), os.path.join(OUT, f))
     urls = "".join(f"<url><loc>{DOMAIN}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in PAGES)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     open(os.path.join(OUT, "robots.txt"), "w").write(("User-agent: *\nDisallow: /\n" if TEST_BUILD else "User-agent: *\nAllow: /\n") + f"Sitemap: {DOMAIN}/sitemap.xml\n")
     llms = ["# Yoodle", "", "> Yoodle is the content experience agency, working across brand, technology and marketing. Built on experience, made for what's next: brands, digital experiences and marketing for ambitious organizations in higher education, government, nonprofits and business. Founded 2007, Kansas City, Missouri. Contact: " + DOMAIN + "/contact/", "",
-            "## Services"] + [f"- [{v['name']}]({DOMAIN}/services/{k}/): {v['lede']}" for k, v in SERVICES.items()] + [f"- [ADA website compliance]({DOMAIN}/accessibility/): WCAG 2.1 AA audit, fixes, retest and conformance report.", f"- [Fractional marketing leadership]({DOMAIN}/experience/): six-month senior marketing leadership contracts.", "", "## Work"] + \
+            "## Services"] + [f"- [{v['name']}]({DOMAIN}/services/{k}/): {v['lede']}" for k, v in SERVICES.items()] + [f"- [ADA website compliance]({DOMAIN}/accessibility/): WCAG 2.1 AA and Section 508 audit, fixes, retest and conformance report.", f"- [Government and teaming]({DOMAIN}/government/): past performance, capabilities statement and how prime contractors team with Yoodle.", f"- [Fractional marketing leadership]({DOMAIN}/experience/): six-month senior marketing leadership contracts.", "", "## Work"] + \
            [f"- [{p['name']}]({DOMAIN}/work/{p['slug']}/): {SECTORS[p['sector']][0]} {p['kind'].lower()}" + (f", live at {p['url']}" if p['url'] else "") for p in P if p["slug"] not in MOVED]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms) + "\n")
     old = ["about", "work/work-by-services", "blog", "careers", "careers/*", "vpat", "dir", "shop", "cart", "checkout", "my-account", "skill-up", "skill-up/*", "workforce-training", "workforce-training/*", "contentum", "contentum/*", "project/*"]
@@ -1126,5 +1164,5 @@ os.makedirs(OUT)
 home(); work()
 for i, p in enumerate(P):
     if p["slug"] not in MOVED: project(i, p)
-services(); experience(); bridal(); content(); posts(); accessibility(); contact(); assets()
+services(); experience(); bridal(); content(); posts(); accessibility(); government(); contact(); assets()
 print(f"{len(PAGES)} indexable pages -> {OUT}")
