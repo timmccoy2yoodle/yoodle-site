@@ -1106,8 +1106,8 @@ def government():
     past = [("Kansas Supreme Court", "Office of Judicial Administration. A statewide courts website: design, content management system, hosting and support, 2018 to 2022.", "/work/kansas-judicial-branch/"),
             ("Florida Department of State", "Maintenance and support of FLRules.org, the state&rsquo;s administrative rules site, under a multi-year state contract.", ""),
             ("Multistate Tax Commission", "Website, hosting and support for more than 10 years, with a full site refresh under way.", "/work/multistate-tax-commission/"),
-            ("University of Kansas", "SWIFT Education Center. Website support since 2022 and a WCAG 2.1 AA audit, fix, retest and certification in 2026.", "/work/swift-education-center/"),
-            ("University of Central Missouri", "Responsive web design, development and content management system integration.", ""),
+            ("University of Kansas", "SWIFT Education Center. Website support since 2022 and a WCAG 2.1 AA audit, fix and retest in 2026.", "/work/swift-education-center/"),
+            ("NeighborWorks America", "Website project work since 2019, including an ADA and Section 508 accessibility report.", "/work/neighborworks-america/"),
             ("KC Streetcar", "A website redesign, followed by ongoing maintenance.", "/work/kc-streetcar/")]
     data = [("Legal name", "Yoodle LLC, a Missouri company"), ("Founded", "2007"), ("Ownership", "Minority-owned small business"),
             ("Insurance", "Insured. Certificates on request."),
